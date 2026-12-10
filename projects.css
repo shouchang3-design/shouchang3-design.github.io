@@ -131,6 +131,17 @@
   font-family: "PingFang SC", system-ui, sans-serif;
 }
 
+.project-card-rotor {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(0 0 0 / 56%);
+  transform: perspective(1100px) scale(var(--project-hover-scale, 1)) rotateZ(var(--project-roll, 0deg)) rotateX(var(--project-tilt-x, 0deg)) rotateY(var(--project-tilt-y, 0deg));
+  transition: transform .16s ease-out;
+}
+.project-card:has(.project-card-rotor) { background: transparent; }
+.project-card:hover .project-card-rotor { will-change: transform; }
+
 .project-card h3 {
   display: flex;
   align-items: center;
@@ -215,11 +226,11 @@
 .project-card-effect .holo-card__rotor { will-change: transform; }
 .project-card-effect .holo-card[data-ready] .holo-card__face canvas { opacity: 0; }
 .project-card-effect .holo-card[data-ready]:is(:hover, :active) .holo-card__face canvas { opacity: .5; }
-.project-card:has(.holo-card) { background: transparent; }
+.project-card:has(.holo-card) .project-card-rotor { background: transparent; }
 .project-card:has(.holo-card) .project-cover { visibility: hidden; }
-.project-card:has(.holo-card) > h3,
-.project-card:has(.holo-card) > .project-tag,
-.project-card:has(.holo-card) > .project-recommendation { visibility: hidden; }
+.project-card:has(.holo-card) .project-card-rotor > h3,
+.project-card:has(.holo-card) .project-card-rotor > .project-tag,
+.project-card:has(.holo-card) .project-card-rotor > .project-recommendation { visibility: hidden; }
 .project-card:hover { z-index: 2; }
 
 @media (min-width: 1441px) {
@@ -247,6 +258,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .project-card-rotor { transition: none; }
   .projects-ribbon-track.is-marquee { animation: none; will-change: auto; }
   .projects-prompt, .projects-prompt img { transition: none; }
 }
