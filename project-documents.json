@@ -1,0 +1,45 @@
+[
+  {
+    "id": "brand-miniapp",
+    "title": "YS品牌定义&小程序设计",
+    "images": [
+      { "type": "ys-motion", "width": 1440, "height": 852 },
+      { "src": "project-documents/ys/02.jpg", "width": 2880, "height": 1620 },
+      { "src": "project-documents/ys/03.jpg", "width": 2880, "height": 1620 },
+      { "src": "project-documents/ys/04.jpg", "width": 2880, "height": 1620 },
+      { "src": "project-documents/ys/05.jpg", "width": 2880, "height": 1620 },
+      { "src": "project-documents/ys/06.jpg", "width": 2880, "height": 1620 },
+      { "src": "project-documents/ys/07.jpg", "width": 2880, "height": 1620 },
+      { "src": "project-documents/ys/08.jpg", "width": 2880, "height": 1620 },
+      { "src": "project-documents/ys/09.jpg", "width": 2880, "height": 1620 },
+      { "src": "project-documents/ys/10.jpg", "width": 2880, "height": 1620 },
+      { "src": "project-documents/ys/11.jpg", "width": 2880, "height": 1620 },
+      { "src": "project-documents/ys/12.jpg", "width": 2880, "height": 1620 },
+      { "src": "project-documents/ys/13.jpg", "width": 2880, "height": 1620 },
+      { "src": "project-documents/ys/14.jpg", "width": 2880, "height": 1620 },
+      { "src": "project-documents/ys/15-v2.jpg", "width": 1440, "height": 810 },
+      { "type": "video", "src": "project-documents/ys/16-v2.mp4", "poster": "project-documents/ys/16-v2.jpg", "width": 1440, "height": 810, "alt": "激发活动参与与讨论热度，YS 活动互动设计动效" },
+      { "src": "project-documents/ys/17-v2.jpg", "width": 1440, "height": 796 }
+    ]
+  },
+  { "id": "qincheng-web", "title": "亲橙智慧官网设计", "image": "project-documents/qincheng-web.jpg" },
+  {
+    "id": "parking",
+    "title": "停车系统设计重构",
+    "images": [
+      { "src": "project-documents/parking/01.jpg", "width": 2886, "height": 1628 },
+      { "src": "project-documents/parking/02.jpg", "width": 2886, "height": 3064 },
+      { "src": "project-documents/parking/03.jpg", "width": 2886, "height": 4136 },
+      { "src": "project-documents/parking/04.png", "width": 2880, "height": 1480 },
+      { "src": "project-documents/parking/05.png", "width": 2880, "height": 1480 },
+      { "src": "project-documents/parking/06.png", "width": 2880, "height": 1480 },
+      { "type": "video", "src": "project-documents/parking/07.mp4", "poster": "project-documents/parking/07.png", "width": 1440, "height": 740, "alt": "完成链路开发及动效设计，手机抽签卡片循环动效" }
+    ]
+  },
+  { "id": "marketing", "title": "有心营销物料设计", "image": "project-documents/marketing.jpg" },
+  { "id": "data-dashboard", "title": "数据可视化大屏设计", "image": "project-documents/data-dashboard.jpg" },
+  { "id": "management", "title": "B端管理后台设计", "image": "project-documents/management.jpg" },
+  { "id": "ai-assistant", "title": "AI助理体验设计", "image": "project-documents/ai-assistant.jpg" },
+  { "id": "horse-red-packet", "title": "亲橙马年红包封面设计", "image": "project-documents/horse-red-packet.jpg" },
+  { "id": "pc-research", "title": "PC-C端设计调研", "image": "project-documents/pc-research.jpg" }
+]

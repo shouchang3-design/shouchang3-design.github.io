@@ -1,0 +1,189 @@
+@font-face {
+  font-family: AlimamaShuHei;
+  src: url('media/AlimamaShuHeiTi-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+.about {
+  --u: min(1vw, 14.4px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* Keep half of the previous bottom space, also on taller viewports. */
+  min-height: calc((max(100svh, calc(66.5972 * var(--u))) + calc(61.5604 * var(--u))) / 2);
+  background: rgb(23.4193356 24.77062 28.8244629);
+  color: #fff;
+  font-family: "PingFang SC", system-ui, sans-serif;
+}
+
+.about-grain {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: url('about-assets/background-opacity20.png') center / cover no-repeat;
+}
+
+.about-header {
+  position: relative;
+  z-index: 3;
+  height: calc(3.8889 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(20px, 2.78vw, 40px);
+  background: #0009;
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid #ffffff40;
+}
+
+.about-layout {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  min-height: calc(60.1894 * var(--u));
+  margin: auto;
+  display: grid;
+  grid-template-columns: 50.6944% 1fr;
+}
+
+.about-visual { position: relative; }
+.about-visual h2 {
+  position: absolute;
+  z-index: 1;
+  top: calc(2.0833 * var(--u));
+  left: calc(3.8194 * var(--u));
+  margin: 0;
+  font: 400 calc(6.9444 * var(--u)) / 1 BBHBartle, sans-serif;
+  color: #fff;
+  background: linear-gradient(#ddd 6%, #fff 47%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.about-visual h2 span {
+  display: inline-block;
+  margin-top: calc(.9028 * var(--u));
+  color: #ff4800;
+  -webkit-text-fill-color: #ff4800;
+  letter-spacing: .1em;
+}
+
+.badge-position {
+  position: absolute;
+  z-index: 2;
+  top: calc(19.0090 * var(--u));
+  left: calc(9.3104 * var(--u));
+  width: calc(26.6667 * var(--u));
+  aspect-ratio: 320 / 440;
+  container-type: inline-size;
+  touch-action: pan-y;
+}
+.badge-static, #holo-badge { position: absolute; inset: 0; }
+.badge-position:has(.holo-card) .badge-static { visibility: hidden; }
+#holo-badge .holo-card {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.badge-position .holo-card__rotor { transform-origin: 50% 4.4%; }
+.badge-position .holo-card__face--front { z-index: 1; }
+.badge-back {
+  position: absolute;
+  left: 8.7875%;
+  top: -.11%;
+  width: 100%;
+  height: 100%;
+  border-radius: 10cqw;
+  background: linear-gradient(180deg, #2c2c2c, #ff4800);
+  transform: rotate(-10deg);
+}
+.badge-strap {
+  position: absolute;
+  z-index: 2;
+  top: -60.745%;
+  left: 32.53125%;
+  width: 36.875%;
+  height: 66.59%;
+  background: url('about-assets/strap.png') calc(-27.1875cqw) calc(-76.5625cqw) / 89.6875cqw 179.0625cqw no-repeat;
+  mask: url('about-assets/strap-mask.svg') center / 100% 100% no-repeat;
+}
+.badge {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 10cqw;
+  color: #111f2c;
+  background: radial-gradient(at 86% 100%, #ff986fa0, transparent 55%), #e4e6ea;
+  box-shadow: 2px 2px 4px #0005;
+}
+.badge-photo {
+  position: absolute;
+  inset: 1.25cqw auto auto 1.25cqw;
+  width: 97.5cqw;
+  height: 88.125cqw;
+  mask: url('about-assets/portrait-mask.svg') center / 100% 100% no-repeat;
+}
+.badge-photo img { position: absolute; width: 502.5cqw; height: 283.4375cqw; left: -226.25cqw; top: -84.0625cqw; }
+.badge-slot { position: absolute; top: 4.375cqw; left: 40.625cqw; width: 18.75cqw; height: 3.75cqw; background: #000; border-radius: 2.5cqw; }
+.badge-name { position: absolute; left: 6.25cqw; top: 93.125cqw; font: 700 12.5cqw/1 AlimamaShuHei, "PingFang SC", sans-serif; }
+.badge-english { position: absolute; left: 6.25cqw; top: 108.75cqw; font: 5cqw/1 BBHBartle, sans-serif; color: #111f2c29; }
+.badge-bottom { position: absolute; left: 6.25cqw; right: 6.25cqw; top: 125cqw; display: flex; justify-content: space-between; font: 5cqw/1 BBHBartle, sans-serif; color: #111f2ccc; }
+
+.about-info {
+  position: relative;
+  z-index: 2;
+  padding: calc(11.9444 * var(--u)) calc(4.1667 * var(--u)) calc(2.11805 * var(--u)) 0;
+  font-size: calc(1.1111 * var(--u));
+  line-height: 1.5;
+}
+.about-profile {
+  display: grid;
+  grid-template-columns: 50.3125% 1fr;
+  padding-left: calc(.6944 * var(--u));
+  padding-bottom: calc(1.8056 * var(--u));
+}
+.about-info small { font-size: inherit; color: #fff6; }
+.about-profile div > small { display: block; line-height: 1.375; }
+.about-info h3 {
+  margin: 0 0 calc(1.3889 * var(--u));
+  font: 700 calc(2.7778 * var(--u)) / 1.2 AlimamaShuHei, "PingFang SC", sans-serif;
+}
+.about-profile p, .about-block p { margin: 0; }
+.about-profile p { font-size: 1.25em; line-height: 1.4; }
+.about-profile p small { font-size: .8em; margin-right: .45em; }
+.about-block {
+  padding-top: calc(2.2222 * var(--u));
+  background: url('about-assets/line.svg') top left / 100% 1px no-repeat;
+}
+.about-block h4 { margin: 0 0 1em; color: #ff4800; font-size: inherit; font-weight: 600; }
+.about-block h5 { margin: 0 0 .25em; font-size: inherit; font-weight: 600; }
+.about-block p { color: #ffffffa3; }
+.about-block .experience { display: flex; justify-content: space-between; gap: 12px; color: #fff; }
+.experience b { font-weight: 600; }
+.experience span { color: #fffc; white-space: nowrap; }
+.experience + .experience { margin-top: .25em; }
+.about-roles { margin-top: calc(2.2222 * var(--u)); }
+.about-roles > div + div { margin-top: 1.5em; }
+.about-header .brand { font-size: calc(.8333 * var(--u)); line-height: 1; }
+.about-header .years { font-size: calc(1.1111 * var(--u)); }
+
+@media (max-width: 800px) {
+  .about { min-height: 0; }
+  .about-layout { display: block; }
+  .about-header { height: 56px; }
+  .about-header .brand { font-size: 12px; }
+  .about-header .years { font-size: 16px; }
+  .about-visual { height: calc(clamp(138px, 35vw, 200px) + min(83.875vw, 404.25px) + 38px); }
+  .about-visual h2 { left: 6%; font-size: clamp(44px, 12vw, 80px); }
+  .about-grain { inset: 0; }
+  .badge-position { top: clamp(138px, 35vw, 200px); left: 50%; width: min(61vw, 294px); transform: translateX(-55%); }
+  .about-info { padding: 20px 24px 26px; font-size: 14px; }
+  .about-profile { padding: 0 0 24px; gap: 10px; }
+  .about-info h3 { font-size: clamp(22px, 5vw, 38px); margin-bottom: 12px; }
+  .about-profile p { font-size: 1em; }
+  .about-block { padding-top: 22px; }
+  .about-roles { margin-top: 22px; }
+}

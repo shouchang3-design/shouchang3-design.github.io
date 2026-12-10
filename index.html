@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preload" as="image" href="media/transition-graded-preview.jpg?v=3"><link rel="stylesheet" href="specular-bundle.css?v=42"><link rel="stylesheet" href="about.css?v=18"><link rel="stylesheet" href="look.css?v=5"><link rel="stylesheet" href="contact.css?v=2"><link rel="stylesheet" href="projects.css?v=6"><link rel="stylesheet" href="header.css?v=1"><title>怀炽 · 个人网站</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100e0c;color:#fff7ea;font-family:system-ui,"PingFang SC",sans-serif}
+main{--look-hold-viewports:1.6;height:calc(430vh + var(--look-hold-viewports)*100vh)}section{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:#100e0c}
+video,#timeline{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#scrub,#timeline,#look{opacity:0;transition:opacity .13s linear;pointer-events:none}
+footer{position:absolute;inset:auto 0 0;padding:45px 4vw 22px;background:linear-gradient(transparent,rgba(12,8,5,.7));display:flex;align-items:center;gap:18px;text-shadow:0 1px 5px #20140c}
+strong{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(24px,3vw,44px);font-weight:500;letter-spacing:.14em}
+#hint{margin-left:auto;font-size:14px;letter-spacing:.08em}
+#track{height:2px;width:clamp(42px,7vw,110px);background:#ffffff4a}#fill{height:100%;background:#ffdda6;transform-origin:left;transform:scaleX(0)}
+button{font:inherit;color:inherit;background:#18130fd9;border:1px solid #ffffff60;border-radius:24px;padding:7px 14px;cursor:pointer}
+.brandbar{position:absolute;z-index:3;top:0;left:0;right:0;height:56px;background:#0009;backdrop-filter:blur(6px);border-bottom:1px solid #ffffff40;display:flex;align-items:center;justify-content:space-between;padding:0 40px;color:white}.brand{font-weight:900;font-size:12px;line-height:12px}.years{font:16px Copperplate,serif;color:#fff9}.intro{position:absolute;z-index:2;left:69.24%;top:35.7%;color:white;transition:opacity .25s}.intro h1{font-size:clamp(28px,3.33vw,48px);line-height:1.5;margin:0;font-weight:800}.intro p{font-size:clamp(14px,1.39vw,20px);color:#ffffffa3;margin:16px 0 80px}.intro button{display:flex;align-items:center;gap:8px;background:#000c;border:1px solid #ffffff3d;border-radius:60px;padding:16px 24px;font-size:20px}.intro button img{width:20px;height:20px}.intro.is-hidden{opacity:0;pointer-events:none}footer{z-index:2}body.at-start footer{display:none}@media(max-width:700px){.brandbar{padding:0 20px}.intro{left:8%;top:auto;bottom:12%}.intro p{margin:8px 0 24px}.intro button{font-size:16px;padding:12px 18px}}
+@media(max-aspect-ratio:1/1){video,#timeline{object-fit:contain}footer{padding-bottom:max(22px,env(safe-area-inset-bottom))}}
+.look-ui{position:absolute;z-index:2;left:50%;top:50%;width:max(100vw,177.778svh);height:max(100svh,56.25vw);transform:translate(-50%,-50%);opacity:0;pointer-events:none;transition:opacity .25s;color:white;container-type:size}.look-ui.visible{opacity:1}.look-name{position:absolute;left:53.82%;top:17.9%;font:900 2.78cqw/1 Arial,sans-serif;letter-spacing:-.05em;transform:scaleX(1.3);transform-origin:left}.look-title{position:absolute;left:19.24%;top:58%;font:900 6.94cqw/1.08 Arial,sans-serif;letter-spacing:-.06em;transform:scaleX(1.22);transform-origin:left}.look-script{position:absolute;left:19.24%;top:50.5%;color:#ff4800;font:italic 6.94cqw/1 cursive;transform:rotate(-5.82deg)}.look-prompt{position:absolute;top:85.18%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:20px;background:#000c;border-radius:60px;padding:12px 28px;font-size:24px;white-space:nowrap}.look-prompt img{width:28px;height:28px}body.at-look footer{display:none}@media(max-aspect-ratio:1/1){.look-ui{width:100vw;height:56.25vw}.look-prompt{font-size:14px;gap:8px;padding:7px 14px}.look-prompt img{width:18px;height:18px}}
+@font-face{font-family:BBHBartle;src:url('media/BBHBartle-Regular.ttf') format('truetype');font-display:swap}@font-face{font-family:Allison;src:url('media/Allison-Regular.ttf') format('truetype');font-display:swap}
+.brand{font-family:BBHBartle,sans-serif;font-weight:400}.look-name{font-family:BBHBartle,sans-serif;font-weight:400;letter-spacing:normal;transform:none}.look-title{font-family:BBHBartle,sans-serif;font-weight:400;letter-spacing:normal;transform:none}.look-script{font-family:Allison,cursive;font-style:normal}
+.scroll-control{--angle:225deg;--shine:.35;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:20px;padding:12px 28px;border:1px solid #ffffff35;border-radius:60px;background:#000c;color:#fff;font-size:24px;line-height:1.5;white-space:nowrap;isolation:isolate;cursor:pointer}.scroll-control::before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--angle),transparent 0deg,rgba(255,255,255,var(--shine)) 20deg,transparent 65deg,transparent 180deg,rgba(255,255,255,.18) 200deg,transparent 245deg);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;pointer-events:none}.scroll-control:focus-visible{outline:2px solid white;outline-offset:4px}.mouse-icon{width:28px;height:28px;flex:none}.mouse-wheel{animation:wheel-scroll 1.3s ease-in-out infinite}@keyframes wheel-scroll{0%{transform:translateY(-2px);opacity:.25}35%{opacity:1}75%{transform:translateY(4px);opacity:.9}100%{transform:translateY(4px);opacity:0}}@media(prefers-reduced-motion:reduce){.mouse-wheel{animation:none}}.frame-prompt{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);z-index:2}body.at-start .frame-prompt,body.at-look .frame-prompt{display:none}.look-prompt{background:none;padding:0;pointer-events:none}.look-prompt .scroll-control{pointer-events:auto}footer{display:none!important}
+.intro h1{font-family:AlimamaShuHei,"PingFang SC",sans-serif;font-weight:700}
+.intro h1{translate:calc(var(--home-pointer-x,0) * 12px) 0}
+.intro p{translate:calc(var(--home-pointer-x,0) * 8px) 0}
+.intro .intro-action{translate:calc(var(--home-pointer-x,0) * 5px) 0}
+.intro h1,.intro p,.intro .intro-action{transition:translate .65s cubic-bezier(.16,1,.3,1)}
+@media(prefers-reduced-motion:reduce){.intro h1,.intro p,.intro .intro-action{translate:none;transition:none}}
+main{--intro-exit-viewports:.3;height:calc(430vh + var(--look-hold-viewports)*100vh + var(--intro-exit-viewports)*100vh)}
+.intro{transition:opacity .48s ease,transform .48s cubic-bezier(.4,0,.2,1)}
+.intro.is-hidden{transform:translateX(80px)}
+.brandbar{position:fixed;z-index:100}
+.about-header{visibility:hidden}
+article[id]{scroll-margin-top:56px}
+@media(prefers-reduced-motion:reduce){main{--intro-exit-viewports:0}.intro{transition:none}.intro.is-hidden{transform:none}}
+</style>
+<header class="brandbar"><div class="brand">HUAI<br>CHI</div><nav class="site-nav" aria-label="主导航"><a href="#about">个人简介</a><a href="#projects">项目案例</a><a href="#contact">联系我</a></nav><div class="years">2022 ~ 2025</div></header>
+<main><section aria-label="怀炽个人网站开场"><video muted autoplay loop playsinline preload="auto" poster="media/opening-poster.jpg" src="media/opening.mp4" aria-label="人物以双手取景的暖光特写"></video>
+<video id="scrub" muted playsinline preload="auto" aria-hidden="true"></video>
+<canvas id="timeline" width="256" height="144" role="img" aria-label="随滚动取景，镜头拉远至工作台"></canvas>
+<video id="look" muted playsinline preload="auto" aria-label="人物随鼠标左右转头"></video>
+<div class="intro"><h1>你好<br>很高兴遇到你</h1><p>你可以通过这个网站简单认识我</p><button id="start-scroll" type="button"><img src="media/scroll-icon.svg" alt="">向下滚动</button></div>
+<div class="look-ui"><a class="look-contact" href="#contact" aria-label="联系我"><div class="look-reveal look-contact-mount"><div class="look-contact-peel"><img class="look-contact-shadow" src="media/look-contact-shadow.png?v=1" width="96" height="98" alt=""><div class="look-contact-paper"><img class="look-contact-fallback" src="media/look-contact-paper.png?v=1" width="96" height="98" alt=""></div><img class="look-contact-tape" src="media/look-contact-tape.png?v=1" width="96" height="98" alt=""></div></div></a><div class="look-name"><span class="look-reveal">HUAI CHI</span></div><div class="look-title"><span class="look-reveal">PORT<br>FOLIO</span></div><div class="look-script"><span class="look-reveal">Portfolio</span></div><div class="look-prompt"><button class="scroll-control" type="button" data-scroll><img class="look-continue-icon" src="media/look-continue.svg" width="16" height="16" alt="">继续浏览</button></div></div>
+<div class="frame-prompt"><button class="scroll-control" type="button" data-scroll><svg class="mouse-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M23.625 9.625H21.875C21.875 5.275 18.35 1.75 14 1.75S6.125 5.275 6.125 9.625H4.375C4.375 4.309 8.684 0 14 0s9.625 4.309 9.625 9.625ZM14 28c-5.316 0-9.625-4.309-9.625-9.625v-7H6.125v7a7.875 7.875 0 0 0 15.75 0v-7h1.75v7C23.625 23.691 19.316 28 14 28Z" fill="white"/><path class="mouse-wheel" d="M13.125 5.25h1.75v7h-1.75z" fill="white"/></svg>向下滚动</button></div>
+<button id="play" hidden style="position:absolute;z-index:4;bottom:24px;left:24px">播放开篇</button><footer><span id="hint">向下滚动</span><div id="track" aria-hidden="true"><div id="fill"></div></div></footer></section></main>
+<article class="about" id="about" aria-labelledby="about-title">
+  <div class="about-grain" aria-hidden="true"></div>
+  <header class="about-header"><div class="brand">HUAI<br>CHI</div><div class="years">2022 ~ 2025</div></header>
+  <div class="about-layout">
+    <div class="about-visual">
+      <h2 id="about-title">ABOUT<br><span>ME</span></h2>
+      <div class="badge-position">
+        <div class="badge-static">
+          <div class="badge-back"></div>
+          <div class="badge">
+            <div class="badge-photo"><img src="about-assets/portrait.png" alt="怀炽的角色肖像"></div>
+            <div class="badge-slot"></div>
+            <div class="badge-name">怀炽</div>
+            <div class="badge-english">HUAICHI</div>
+            <div class="badge-bottom"><span>1999</span><span>INFJ</span></div>
+          </div>
+          <div class="badge-strap"></div>
+        </div>
+        <div id="holo-badge"></div>
+      </div>
+    </div>
+    <div class="about-info">
+      <div class="about-profile">
+        <div><small>NAME:</small><h3>寿畅</h3><p><small>AGE:</small> 27</p></div>
+        <div><small>学历:</small><h3>中国美术学院</h3><p><small>TEL:</small> 18888925960</p></div>
+      </div>
+      <div class="about-block">
+        <h4>主要经历</h4>
+        <p class="experience"><b>就读于中国美术学院-设计专业</b><span>2017-2021</span></p>
+        <p class="experience"><b>就职于阿里巴巴-体验设计师</b><span>2022-2026</span></p>
+      </div>
+      <div class="about-block about-roles">
+        <h4>主要职责</h4>
+        <div>
+          <h5>交互体验设计师：</h5>
+          <p>主导并完成超过10款B/C端产品的交互与视觉设计，覆盖Web、移动、大屏及智能设备等全平台，贯穿从0到1的完整生命周期及后续体验重构。</p>
+        </div>
+        <div>
+          <h5>创意视觉设计师：</h5>
+          <p>主导营销活动与大会的视觉创意与设计。全面负责从概念到落地的视觉方案，设计产出覆盖平面、3D及动效等多种形态，确保线上线下触点视觉体验的专业度与一致性。</p>
+        </div>
+        <div>
+          <h5>品牌设计师：</h5>
+          <p>专注于新业务的品牌从策略到形象的完整塑造。核心在于定义品牌内核，并以此为基础，主导Logo、VI系统及官网等关键触点的设计落地，为业务构建独特且可持续的视觉资产。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="projects" id="projects" aria-labelledby="projects-title">
+  <div class="projects-ribbon" aria-hidden="true"><div class="projects-ribbon-track">
+    <span>PORTFOLIO</span><img src="project-assets/flame.svg" alt=""><span>UI</span><img src="project-assets/flame.svg" alt=""><span>DESIGNER</span><img src="project-assets/flame.svg" alt=""><span>HUAICHI</span><img src="project-assets/flame.svg" alt="">
+    <span>PORTFOLIO</span><img src="project-assets/flame.svg" alt=""><span>UI</span><img src="project-assets/flame.svg" alt=""><span>DESIGNER</span><img src="project-assets/flame.svg" alt=""><span>HUAICHI</span><img src="project-assets/flame.svg" alt="">
+  </div></div>
+  <div class="projects-content">
+    <h2 class="projects-heading" id="projects-title"><span>SELECT</span><span>PROJECT</span></h2>
+    <p class="projects-prompt"><img src="project-assets/chevron-right.svg" alt=""><span>选择一个项目进行查看</span><img src="project-assets/chevron-left.svg" alt=""></p>
+<div class="projects-grid">
+      <figure class="project-card" data-cover="project-assets/ys-v2.png">
+        <h3><img src="project-assets/card-flame-v2.svg" width="14" height="14" alt="">YS品牌定义&amp;小程序设计</h3>
+        <div class="project-cover"><img src="project-assets/ys-v2.png" alt="Your Space 品牌与小程序" loading="lazy" decoding="async"></div>
+        <div class="project-card-effect"></div>
+        <div class="project-tag"><img src="project-assets/tag-orange-v2.svg" width="130" height="54" alt=""><span>UI设计</span></div>
+      </figure>
+      <figure class="project-card" data-cover="project-assets/web-v2.png">
+        <h3><img src="project-assets/card-flame-v2.svg" width="14" height="14" alt="">亲橙智慧官网设计</h3>
+        <div class="project-cover"><img src="project-assets/web-v2.png" alt="亲橙智慧官网" loading="lazy" decoding="async"></div>
+        <div class="project-card-effect"></div>
+        <div class="project-tag"><img src="project-assets/tag-blue-v2.svg" width="130" height="54" alt=""><span>WEB</span></div>
+      </figure>
+      <figure class="project-card" data-cover="project-assets/parking.png">
+        <h3><img src="project-assets/card-flame-v2.svg" width="14" height="14" alt="">停车系统设计重构</h3>
+        <div class="project-cover"><img src="project-assets/parking.png" alt="亲橙智慧停车系统设计重构" loading="lazy" decoding="async"></div>
+        <div class="project-card-effect"></div>
+        <div class="project-tag"><img src="project-assets/tag-orange-v2.svg" width="130" height="54" alt=""><span>UI设计</span></div>
+      </figure>
+      <figure class="project-card" data-cover="project-assets/marketing-v2.png" style="--cover-scale:1.0033;--cover-offset-y:-.93">
+        <h3><img src="project-assets/card-flame-v2.svg" width="14" height="14" alt="">有心营销物料设计</h3>
+        <div class="project-cover"><img src="project-assets/marketing-v2.png" alt="有心节碳海报" loading="lazy" decoding="async"></div>
+        <div class="project-card-effect"></div>
+        <div class="project-tag project-tag--wide"><img src="project-assets/tag-green-v2.svg" width="130" height="54" alt=""><span>营销设计</span></div>
+      </figure>
+      <figure class="project-card" data-cover="project-assets/data-v2.png">
+        <h3><img src="project-assets/card-flame-v2.svg" width="14" height="14" alt="">数据可视化大屏设计</h3>
+        <div class="project-cover"><img src="project-assets/data-v2.png" alt="全国集中运营中心数据大屏" loading="lazy" decoding="async"></div>
+        <div class="project-card-effect"></div>
+        <div class="project-tag project-tag--mixed"><img src="project-assets/tag-purple-v2.svg" width="130" height="54" alt=""><span>Data</span></div>
+      </figure>
+      <figure class="project-card" data-cover="project-assets/business-v2.png">
+        <h3><img src="project-assets/card-flame-v2.svg" width="14" height="14" alt="">B端管理后台设计</h3>
+        <div class="project-cover"><img src="project-assets/business-v2.png" alt="空间改造管理后台" loading="lazy" decoding="async"></div>
+        <div class="project-card-effect"></div>
+        <div class="project-tag"><img src="project-assets/tag-blue-v2.svg" width="130" height="54" alt=""><span>B端</span></div>
+      </figure>
+      <figure class="project-card" data-cover="project-assets/ai-v2.png">
+        <h3><img src="project-assets/card-flame-v2.svg" width="14" height="14" alt="">AI助理体验设计</h3>
+        <div class="project-cover"><img src="project-assets/ai-v2.png" alt="亲橙 AI agent 体验设计" loading="lazy" decoding="async"></div>
+        <div class="project-card-effect"></div>
+        <div class="project-tag"><img src="project-assets/tag-orange-v2.svg" width="130" height="54" alt=""><span>UI设计</span></div>
+      </figure>
+      <figure class="project-card" data-cover="project-assets/horse-v2.png" style="--cover-offset-y:.15">
+        <h3><img src="project-assets/card-flame-v2.svg" width="14" height="14" alt="">亲橙马年红包封面设计</h3>
+        <div class="project-cover"><img src="project-assets/horse-v2.png" alt="好事马上橙红包封面" loading="lazy" decoding="async"></div>
+        <div class="project-card-effect"></div>
+        <div class="project-tag project-tag--dark"><img src="project-assets/tag-white-v2.svg" width="130" height="54" alt=""><span>AI视觉</span></div>
+      </figure>
+      <figure class="project-card" data-cover="project-assets/research-v2.png">
+        <h3><img src="project-assets/card-flame-v2.svg" width="14" height="14" alt="">PC-C端设计调研</h3>
+        <div class="project-cover"><img src="project-assets/research-v2.png" alt="PC-C端体验分析" loading="lazy" decoding="async"></div>
+        <div class="project-card-effect"></div>
+        <div class="project-tag project-tag--wide"><img src="project-assets/tag-orange-v2.svg" width="130" height="54" alt=""><span>设计沉淀</span></div>
+      </figure>
+    </div>
+  </div>
+</article>
+<article class="contact" id="contact" aria-labelledby="contact-title">
+  <img class="contact-background" src="contact-assets/background.png" width="2560" height="1440" alt="怀炽坐在工作台前递出作品，微笑致意" loading="lazy" decoding="async">
+  <div class="contact-shade" aria-hidden="true">
+    <span class="contact-blur" style="--blur-radius:1.875px;--blur-start:0%;--blur-peak:12.5%;--blur-end:25%"></span>
+    <span class="contact-blur" style="--blur-radius:3.75px;--blur-start:12.5%;--blur-peak:25%;--blur-end:37.5%"></span>
+    <span class="contact-blur" style="--blur-radius:5.625px;--blur-start:25%;--blur-peak:37.5%;--blur-end:50%"></span>
+    <span class="contact-blur" style="--blur-radius:7.5px;--blur-start:37.5%;--blur-peak:50%;--blur-end:62.5%"></span>
+    <span class="contact-blur" style="--blur-radius:9.375px;--blur-start:50%;--blur-peak:62.5%;--blur-end:75%"></span>
+    <span class="contact-blur" style="--blur-radius:11.25px;--blur-start:62.5%;--blur-peak:75%;--blur-end:87.5%"></span>
+    <span class="contact-blur" style="--blur-radius:13.125px;--blur-start:75%;--blur-peak:87.5%;--blur-end:100%"></span>
+    <span class="contact-blur" style="--blur-radius:15px;--blur-start:87.5%;--blur-peak:100%;--blur-end:112.5%"></span>
+  </div>
+  <div class="contact-stage">
+    <img class="contact-line" src="contact-assets/line.svg" width="1280" height="1" alt="">
+    <h2 class="contact-heading" id="contact-title">THANKS</h2>
+    <p class="contact-subtitle">感谢观看</p>
+    <div class="contact-wechat" aria-label="微信联系二维码">
+      <div class="contact-ring-mount" aria-label="Contact us on WeChat">
+        <img class="contact-circle" src="contact-assets/circle.svg" width="166" height="166" alt="">
+        <img class="contact-qr" src="contact-assets/wechat.png" width="142" height="142" alt="扫码添加怀炽的微信">
+        <img class="contact-ring-lettering" src="contact-assets/ring-text.png" width="775" height="775" alt="Contact us on WeChat">
+        <img class="contact-ring-flame contact-ring-flame--top" src="contact-assets/flame.svg" width="12.8133" height="12.8133" alt="">
+        <img class="contact-ring-flame contact-ring-flame--bottom" src="contact-assets/flame.svg" width="12.8133" height="12.8133" alt="">
+      </div>
+    </div>
+    <p class="contact-signature">HUAICHI<br>DESIGN</p>
+    <div class="contact-meta">
+      <div class="contact-year"><span>2026</span><img src="contact-assets/arrow.svg" width="10" height="10" alt=""></div>
+      <p class="contact-specialties">c端/b端/品牌/营销</p>
+    </div>
+  </div>
+</article>
+<script src="motion.js?v=17"></script><script src="specular-bundle.js?v=42" defer></script></html>

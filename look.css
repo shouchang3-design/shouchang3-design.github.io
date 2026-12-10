@@ -1,0 +1,78 @@
+/* Positions in the 1440 × 810 Figma scene, scaled with the video. */
+.look-reveal { display: block; }
+.look-ui .look-contact {
+  position: absolute;
+  left: 19.75694444%;
+  top: 9.32098765%;
+  width: 6.66666667cqw;
+  height: 6.80555556cqw;
+  translate: calc(var(--look-pointer-x, 0) * 8px) 0;
+  transition: translate .65s cubic-bezier(.16,1,.3,1);
+  pointer-events: auto;
+}
+.look-contact img { display: block; width: 100%; height: auto; }
+.look-contact-mount, .look-contact-peel { width: 100%; height: 100%; }
+.look-contact-peel { position: relative; }
+.look-contact-shadow, .look-contact-tape { position: absolute; inset: 0; pointer-events: none; }
+.look-contact-shadow { z-index: 0; }
+.look-contact-paper { position: absolute; inset: 0; z-index: 1; }
+.look-contact-tape { z-index: 2; }
+.look-contact-peel .sticker-peel { visibility: hidden; }
+.look-contact-peel.is-ready .sticker-peel { visibility: visible; }
+.look-contact-peel.is-ready .look-contact-fallback { visibility: hidden; }
+.look-contact .sticker-peel-hit { cursor: pointer; touch-action: pan-y; }
+.look-contact:focus-visible { outline: 2px solid #ff4800; outline-offset: 4px; }
+.look-ui .look-name { translate: calc(var(--look-pointer-x, 0) * 12px) 0; }
+.look-ui .look-title { translate: calc(var(--look-pointer-x, 0) * 16px) 0; }
+.look-ui .look-script { translate: calc(var(--look-pointer-x, 0) * 10px) 0; }
+.look-ui .look-prompt { translate: calc(var(--look-pointer-x, 0) * 6px) 0; }
+.look-ui > div { transition: translate .65s cubic-bezier(.16,1,.3,1); }
+@media (prefers-reduced-motion: reduce) {
+  .look-ui > div, .look-ui .look-contact { translate: none; transition: none; }
+}
+.look-ui .look-name {
+  left: 60.4861%;
+  top: 14.8148%;
+  font-size: 2.7778cqw;
+}
+
+.look-ui .look-title {
+  left: 17.1528%;
+  top: 50.6173%;
+  font-size: 6.9444cqw;
+  line-height: 1.08;
+}
+
+.look-ui .look-script {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  left: 17.1528%;
+  top: 43.0864%;
+  width: 15.42cqw;
+  height: 8.40951389cqw;
+  font-size: 6.9444cqw;
+  transform: none;
+}
+.look-script > .look-reveal { flex: none; transform: rotate(-5.82deg); }
+
+.look-ui .look-prompt {
+  top: 85.1852%;
+}
+
+.look-prompt .specular-button {
+  font-family: "PingFang SC", system-ui, sans-serif;
+  font-size: 1.11111111cqw;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+  padding: 1.11111111cqw 1.94444444cqw;
+  gap: .83333333cqw;
+}
+.look-prompt > div { line-height: 0; }
+.look-prompt .look-continue-icon { width: 1.11111111cqw; height: auto; }
+
+.look-prompt .mouse-icon {
+  width: 1.9444cqw;
+  height: 1.9444cqw;
+}
