@@ -10,6 +10,18 @@ const fill = document.querySelector('#fill');
 const intro = document.querySelector('.intro');
 const lookUi = document.querySelector('.look-ui');
 const stage = document.querySelector('main');
+const sceneLoading = window.siteLoading.createIndicator('正在载入画面');
+sceneLoading.classList.add('scene-loading');
+sceneLoading.hidden = true;
+stage.querySelector('section').append(sceneLoading);
+let idleBuffering = false;
+const refreshOpeningBuffer = () => {
+  idleBuffering = !idle.paused && idle.readyState < 3;
+  schedule();
+};
+['waiting', 'stalled', 'playing', 'canplay', 'loadeddata', 'pause', 'error'].forEach(type => {
+  idle.addEventListener(type, refreshOpeningBuffer);
+});
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let introExitDone = false, introExitTimer = 0, introExiting = false;
 function updateIntroExit(exiting) {
@@ -87,6 +99,12 @@ function render() {
   look.style.opacity = lookActive && lookReady ? '1' : '0';
   if (lookActive) seekLook();
   hint.textContent = lookActive ? (lookFailed ? '视频加载失败' : lookReady ? '移动鼠标 · 向上回看' : '正在加载互动视频…') : '向下滚动';
+  // Keep the last good frame while seeking; only show loading for missing media.
+  const waitingForScene = target < 0
+    ? !idle.error && (idle.readyState < 2 || idleBuffering)
+    : lookActive ? !lookReady && !lookFailed : scrub.readyState < 2 && !scrub.error;
+  sceneLoading.hidden = !waitingForScene;
+  sceneLoading.setAttribute('aria-label', lookActive ? '正在载入左右转头互动' : target < 0 ? '正在载入开场视频' : '正在载入过渡动效');
   fill.style.transform = 'scaleX(' + progress + ')';
   if (target < 0) {
     canvas.style.opacity = scrub.style.opacity = '0';
@@ -109,6 +127,7 @@ function schedule() {
 }
 scrub.addEventListener('seeked', () => { displayed = requested; schedule(); });
 scrub.addEventListener('loadeddata',schedule);
+scrub.addEventListener('error',schedule);
 sheet.onload = schedule;
 sheet.src = 'media/transition-graded-preview.jpg?v=3';
 const source = 'media/transition-graded.mp4?v=3';
