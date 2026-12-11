@@ -4,8 +4,9 @@
   isolation: isolate;
   overflow: hidden;
   color: #fff;
-  background: #252629 url('project-assets/background.png') center top / 100% auto no-repeat;
+  background: #252629 none center top / 100% auto no-repeat;
 }
+.projects.is-near { background-image: url('project-assets/background-web.webp'); }
 
 .projects-ribbon {
   --ribbon-gap: calc(1.38888889 * var(--project-u));

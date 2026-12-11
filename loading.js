@@ -82,7 +82,7 @@
   });
   const onDomReady = () => {
     document.querySelectorAll('.project-cover > img, .badge-photo > img, .contact-background, .contact-qr').forEach(image => {
-      trackImage(image, image.parentElement, image.alt ? `正在载入${image.alt}` : '图片加载中');
+      trackImage(image, image.closest('.contact-qr-frame') || image.parentElement, image.alt ? `正在载入${image.alt}` : '图片加载中');
     });
     if (finished) return;
     document.querySelectorAll('.brandbar, main, article').forEach(element => {
@@ -91,7 +91,7 @@
     });
     const opening = document.querySelector('main video');
     const firstFrame = new Promise(resolve => {
-      if (!opening || opening.readyState >= 2 || location.hash) { resolve(); return; }
+      if (!opening || opening.readyState >= 2 || opening.error || location.hash) { resolve(); return; }
       const done = () => {
         opening.removeEventListener('loadeddata', done);
         opening.removeEventListener('error', done);

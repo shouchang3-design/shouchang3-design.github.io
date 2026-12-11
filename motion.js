@@ -10,6 +10,11 @@ const fill = document.querySelector('#fill');
 const intro = document.querySelector('.intro');
 const lookUi = document.querySelector('.look-ui');
 const stage = document.querySelector('main');
+let contentJumpPending = ['#about', '#projects', '#contact'].includes(location.hash);
+const stageVisible = () => {
+  const rect = stage.getBoundingClientRect();
+  return !contentJumpPending && rect.bottom > 0 && rect.top < innerHeight;
+};
 const sceneLoading = window.siteLoading.createIndicator('正在载入画面');
 sceneLoading.classList.add('scene-loading');
 sceneLoading.hidden = true;
@@ -48,19 +53,46 @@ document.querySelectorAll('[data-scroll]').forEach(button => {
 const sheet = new Image();
 const fps = 60, firstFrame = 0, lastFrame = 360;
 let target = -1, requested = -1, displayed = -1, queued = false;
-const lookRange = { left: 2.8, center: 3.6, right: 5.0 };
+// The web copy contains only the original 2.8–5.033s head-turn range.
+const lookRange = { left: 0, center: .8, right: 2.2 };
 let lookTarget = lookRange.center, lookActive = false, lookReady = false, lookFailed = false;
-const lookSource = 'media/look-graded.mp4?v=4';
-fetch(lookSource).then(response => {
-  if (!response.ok) throw new Error('media');
-  return response.blob();
-}).then(blob => { look.src = URL.createObjectURL(blob); })
-  .catch(() => { look.src = lookSource; });
+let scrubPrepared = false, lookPrepared = false;
+function prepareScrub() {
+  if (scrubPrepared) return;
+  scrubPrepared = true;
+  scrub.preload = 'auto';
+  scrub.src = 'media/transition-web.mp4?v=51';
+  scrub.load();
+}
+function prepareLook() {
+  if (lookPrepared) return;
+  lookPrepared = true;
+  look.preload = 'auto';
+  look.src = 'media/look-web.mp4?v=51';
+  look.load();
+}
+function fullyBuffered(video) {
+  return Number.isFinite(video.duration) && video.buffered.length > 0 &&
+    video.buffered.start(0) < .05 && video.buffered.end(0) >= video.duration - .08;
+}
+function prepareFollowingScene() {
+  if (!stageVisible()) return;
+  if (fullyBuffered(idle)) prepareScrub();
+  if (fullyBuffered(scrub)) prepareLook();
+}
+['progress', 'canplaythrough'].forEach(type => {
+  idle.addEventListener(type, prepareFollowingScene);
+  scrub.addEventListener(type, prepareFollowingScene);
+});
 function seekLook() {
   if (look.readyState >= 2 && !look.seeking && Math.abs(look.currentTime - lookTarget) > .025) look.currentTime = lookTarget;
 }
 look.addEventListener('seeked', () => { lookReady = true; seekLook(); schedule(); });
-look.addEventListener('loadeddata', () => { seekLook(); schedule(); });
+look.addEventListener('loadeddata', () => {
+  seekLook();
+  if (!look.seeking && Math.abs(look.currentTime - lookTarget) < .04) lookReady = true;
+  schedule();
+});
 look.addEventListener('error', () => { lookFailed = true; schedule(); });
 addEventListener('pointermove', event => {
   if (event.pointerType === 'touch') return;
@@ -72,6 +104,12 @@ addEventListener('pointermove', event => {
 }, {passive:true});
 
 function startIdle() {
+  if (!stageVisible()) return;
+  if (!idle.getAttribute('src')) {
+    idle.src = idle.dataset.src;
+    idle.preload = 'auto';
+    idle.load();
+  }
   idle.play().then(() => play.hidden = true).catch(() => play.hidden = target !== -1);
 }
 function drawPreview() {
@@ -82,6 +120,11 @@ function drawPreview() {
 }
 function render() {
   queued = false;
+  if (!stageVisible()) {
+    idle.pause();
+    sceneLoading.hidden = true;
+    return;
+  }
   // The final scene stays pinned while the additional scroll distance is consumed.
   const holdViewports = parseFloat(getComputedStyle(stage).getPropertyValue('--look-hold-viewports'));
   const holdDistance = holdViewports * innerHeight;
@@ -94,6 +137,8 @@ function render() {
   const previous = target;
   target = progress > 0 ? Math.round(firstFrame + progress * (lastFrame - firstFrame)) : -1;
   lookActive = progress >= .999;
+  if (target >= 0) prepareScrub();
+  if (progress > .65) prepareLook();
   lookUi.classList.toggle('visible', lookActive && lookReady);
   document.body.classList.toggle('at-look', lookActive && lookReady);
   look.style.opacity = lookActive && lookReady ? '1' : '0';
@@ -108,7 +153,8 @@ function render() {
   fill.style.transform = 'scaleX(' + progress + ')';
   if (target < 0) {
     canvas.style.opacity = scrub.style.opacity = '0';
-    if (previous >= 0) startIdle();
+    if (previous >= 0 || idle.paused) startIdle();
+    prepareFollowingScene();
     return;
   }
   if (previous < 0) { idle.pause(); play.hidden = true; }
@@ -130,13 +176,11 @@ scrub.addEventListener('loadeddata',schedule);
 scrub.addEventListener('error',schedule);
 sheet.onload = schedule;
 sheet.src = 'media/transition-graded-preview.jpg?v=3';
-const source = 'media/transition-graded.mp4?v=3';
-// Cache the compressed timeline during the idle shot so reverse seeks also stay local.
-fetch(source).then(response => {
-  if (!response.ok) throw new Error('media');
-  return response.blob();
-}).then(blob => { scrub.src = URL.createObjectURL(blob); })
-  .catch(() => { scrub.src = source; });
+// Fast-start MP4s stream directly; never wait for a full-file blob before decoding.
+(window.siteLoading?.ready || Promise.resolve()).then(() => {
+  contentJumpPending = false;
+  schedule();
+});
 addEventListener('scroll',schedule,{passive:true});
 addEventListener('resize',schedule);
 play.onclick = startIdle;

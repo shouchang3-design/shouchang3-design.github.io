@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="preload" as="image" href="media/transition-graded-preview.jpg?v=3"><link rel="stylesheet" href="specular-bundle.css?v=46"><link rel="stylesheet" href="about.css?v=18"><link rel="stylesheet" href="look.css?v=5"><link rel="stylesheet" href="contact.css?v=2"><link rel="stylesheet" href="projects.css?v=8"><link rel="stylesheet" href="header.css?v=1"><title>怀炽 · 个人网站</title>
+<link rel="preload" as="image" href="media/transition-graded-preview.jpg?v=3"><link rel="stylesheet" href="specular-bundle.css?v=51"><link rel="stylesheet" href="about.css?v=51"><link rel="stylesheet" href="look.css?v=5"><link rel="stylesheet" href="contact.css?v=51"><link rel="stylesheet" href="projects.css?v=51"><link rel="stylesheet" href="header.css?v=1"><title>怀炽 · 个人网站</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#100e0c;color:#fff7ea;font-family:system-ui,"PingFang SC",sans-serif}
 main{--look-hold-viewports:1.6;height:calc(430vh + var(--look-hold-viewports)*100vh)}section{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:#100e0c}
@@ -41,19 +41,19 @@ article[id]{scroll-margin-top:56px}
   </div>
   <button class="loader-skip" type="button" hidden>进入网站</button>
 </div>
-<script src="loading.js?v=2"></script>
-<header class="brandbar"><div class="brand">HUAI<br>CHI</div><nav class="site-nav" aria-label="主导航"><a href="#about">个人简介</a><a href="#projects">项目案例</a><a href="#contact">联系我</a></nav><div class="years">2022 ~ 2025</div></header>
-<main><section aria-label="怀炽个人网站开场"><video muted autoplay loop playsinline preload="auto" poster="media/opening-poster.jpg" src="media/opening.mp4" aria-label="人物以双手取景的暖光特写"></video>
-<video id="scrub" muted playsinline preload="auto" aria-hidden="true"></video>
+<script src="loading.js?v=51"></script>
+<header class="brandbar"><div class="brand">HUAI<br>CHI</div><nav class="site-nav" aria-label="主导航"><a href="#about">个人简介</a><a href="#projects">项目案例</a><a href="#contact">联系我</a></nav><div class="years">2022 ~ 2026</div></header>
+<main><section aria-label="怀炽个人网站开场"><video muted autoplay loop playsinline preload="none" poster="media/opening-poster.jpg" data-src="media/opening-web.mp4?v=51" aria-label="人物以双手取景的暖光特写"></video>
+<video id="scrub" muted playsinline preload="none" aria-hidden="true"></video>
 <canvas id="timeline" width="256" height="144" role="img" aria-label="随滚动取景，镜头拉远至工作台"></canvas>
-<video id="look" muted playsinline preload="auto" aria-label="人物随鼠标左右转头"></video>
+<video id="look" muted playsinline preload="none" aria-label="人物随鼠标左右转头"></video>
 <div class="intro"><h1>你好<br>很高兴遇到你</h1><p>你可以通过这个网站简单认识我</p><button id="start-scroll" type="button"><img src="media/scroll-icon.svg" alt="">向下滚动</button></div>
 <div class="look-ui"><a class="look-contact" href="#contact" aria-label="联系我"><div class="look-reveal look-contact-mount"><div class="look-contact-peel"><img class="look-contact-shadow" src="media/look-contact-shadow.png?v=1" width="96" height="98" alt=""><div class="look-contact-paper"><img class="look-contact-fallback" src="media/look-contact-paper.png?v=1" width="96" height="98" alt=""></div><img class="look-contact-tape" src="media/look-contact-tape.png?v=1" width="96" height="98" alt=""></div></div></a><div class="look-name"><span class="look-reveal">HUAI CHI</span></div><div class="look-title"><span class="look-reveal">PORT<br>FOLIO</span></div><div class="look-script"><span class="look-reveal">Portfolio</span></div><div class="look-prompt"><button class="scroll-control" type="button" data-scroll><img class="look-continue-icon" src="media/look-continue.svg" width="16" height="16" alt="">继续浏览</button></div></div>
 <div class="frame-prompt"><button class="scroll-control" type="button" data-scroll><svg class="mouse-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M23.625 9.625H21.875C21.875 5.275 18.35 1.75 14 1.75S6.125 5.275 6.125 9.625H4.375C4.375 4.309 8.684 0 14 0s9.625 4.309 9.625 9.625ZM14 28c-5.316 0-9.625-4.309-9.625-9.625v-7H6.125v7a7.875 7.875 0 0 0 15.75 0v-7h1.75v7C23.625 23.691 19.316 28 14 28Z" fill="white"/><path class="mouse-wheel" d="M13.125 5.25h1.75v7h-1.75z" fill="white"/></svg>向下滚动</button></div>
 <button id="play" hidden style="position:absolute;z-index:4;bottom:24px;left:24px">播放开篇</button><footer><span id="hint">向下滚动</span><div id="track" aria-hidden="true"><div id="fill"></div></div></footer></section></main>
 <article class="about" id="about" aria-labelledby="about-title">
   <div class="about-grain" aria-hidden="true"></div>
-  <header class="about-header"><div class="brand">HUAI<br>CHI</div><div class="years">2022 ~ 2025</div></header>
+  <header class="about-header"><div class="brand">HUAI<br>CHI</div><div class="years">2022 ~ 2026</div></header>
   <div class="about-layout">
     <div class="about-visual">
       <h2 id="about-title">ABOUT<br><span>ME</span></h2>
@@ -61,7 +61,7 @@ article[id]{scroll-margin-top:56px}
         <div class="badge-static">
           <div class="badge-back"></div>
           <div class="badge">
-            <div class="badge-photo"><img src="about-assets/portrait.png" alt="怀炽的角色肖像"></div>
+            <div class="badge-photo"><img src="about-assets/portrait-web.webp" alt="怀炽的角色肖像" loading="lazy" decoding="async"></div>
             <div class="badge-slot"></div>
             <div class="badge-name">怀炽</div>
             <div class="badge-english">HUAICHI</div>
@@ -109,58 +109,58 @@ article[id]{scroll-margin-top:56px}
     <h2 class="projects-heading" id="projects-title"><span>SELECT</span><span>PROJECT</span></h2>
     <p class="projects-prompt"><img src="project-assets/chevron-right.svg" alt=""><span>选择一个项目进行查看</span><img src="project-assets/chevron-left.svg" alt=""></p>
 <div class="projects-grid">
-      <figure class="project-card" data-cover="project-assets/ys-v2.png">
+      <figure class="project-card" data-cover="project-assets/ys-v2-web.webp">
         <h3><img src="project-assets/card-flame-v2.svg" width="14" height="14" alt="">YS品牌定义&amp;小程序设计</h3>
-        <div class="project-cover"><img src="project-assets/ys-v2.png" alt="Your Space 品牌与小程序" loading="lazy" decoding="async"></div>
+        <div class="project-cover"><img src="project-assets/ys-v2-web.webp" alt="Your Space 品牌与小程序" loading="lazy" decoding="async"></div>
         <div class="project-card-effect"></div>
         <div class="project-tag"><img src="project-assets/tag-orange-v2.svg" width="130" height="54" alt=""><span>UI设计</span></div>
         <div class="project-recommendation"><img src="project-assets/ys-recommendation.svg" width="9.39202" height="10.9997" alt=""><span>推荐</span></div>
       </figure>
-      <figure class="project-card" data-cover="project-assets/web-v2.png">
+      <figure class="project-card" data-cover="project-assets/web-v2-web.webp">
         <h3><img src="project-assets/card-flame-v2.svg" width="14" height="14" alt="">亲橙智慧官网设计</h3>
-        <div class="project-cover"><img src="project-assets/web-v2.png" alt="亲橙智慧官网" loading="lazy" decoding="async"></div>
+        <div class="project-cover"><img src="project-assets/web-v2-web.webp" alt="亲橙智慧官网" loading="lazy" decoding="async"></div>
         <div class="project-card-effect"></div>
         <div class="project-tag"><img src="project-assets/tag-blue-v2.svg" width="130" height="54" alt=""><span>WEB</span></div>
       </figure>
-      <figure class="project-card" data-cover="project-assets/parking.png">
+      <figure class="project-card" data-cover="project-assets/parking-web.webp">
         <h3><img src="project-assets/card-flame-v2.svg" width="14" height="14" alt="">停车系统设计重构</h3>
-        <div class="project-cover"><img src="project-assets/parking.png" alt="亲橙智慧停车系统设计重构" loading="lazy" decoding="async"></div>
+        <div class="project-cover"><img src="project-assets/parking-web.webp" alt="亲橙智慧停车系统设计重构" loading="lazy" decoding="async"></div>
         <div class="project-card-effect"></div>
         <div class="project-tag"><img src="project-assets/tag-orange-v2.svg" width="130" height="54" alt=""><span>UI设计</span></div>
       </figure>
-      <figure class="project-card" data-cover="project-assets/marketing-v2.png" style="--cover-scale:1.0033;--cover-offset-y:-.93">
+      <figure class="project-card" data-cover="project-assets/marketing-v2-web.webp" style="--cover-scale:1.0033;--cover-offset-y:-.93">
         <h3><img src="project-assets/card-flame-v2.svg" width="14" height="14" alt="">有心营销物料设计</h3>
-        <div class="project-cover"><img src="project-assets/marketing-v2.png" alt="有心节碳海报" loading="lazy" decoding="async"></div>
+        <div class="project-cover"><img src="project-assets/marketing-v2-web.webp" alt="有心节碳海报" loading="lazy" decoding="async"></div>
         <div class="project-card-effect"></div>
         <div class="project-tag project-tag--wide"><img src="project-assets/tag-green-v2.svg" width="130" height="54" alt=""><span>营销设计</span></div>
       </figure>
-      <figure class="project-card" data-cover="project-assets/data-v2.png">
+      <figure class="project-card" data-cover="project-assets/data-v2-web.webp">
         <h3><img src="project-assets/card-flame-v2.svg" width="14" height="14" alt="">数据可视化大屏设计</h3>
-        <div class="project-cover"><img src="project-assets/data-v2.png" alt="全国集中运营中心数据大屏" loading="lazy" decoding="async"></div>
+        <div class="project-cover"><img src="project-assets/data-v2-web.webp" alt="全国集中运营中心数据大屏" loading="lazy" decoding="async"></div>
         <div class="project-card-effect"></div>
         <div class="project-tag project-tag--mixed"><img src="project-assets/tag-purple-v2.svg" width="130" height="54" alt=""><span>Data</span></div>
       </figure>
-      <figure class="project-card" data-cover="project-assets/business-v2.png">
+      <figure class="project-card" data-cover="project-assets/business-v2-web.webp">
         <h3><img src="project-assets/card-flame-v2.svg" width="14" height="14" alt="">B端管理后台设计</h3>
-        <div class="project-cover"><img src="project-assets/business-v2.png" alt="空间改造管理后台" loading="lazy" decoding="async"></div>
+        <div class="project-cover"><img src="project-assets/business-v2-web.webp" alt="空间改造管理后台" loading="lazy" decoding="async"></div>
         <div class="project-card-effect"></div>
         <div class="project-tag"><img src="project-assets/tag-blue-v2.svg" width="130" height="54" alt=""><span>B端</span></div>
       </figure>
-      <figure class="project-card" data-cover="project-assets/ai-v2.png">
+      <figure class="project-card" data-cover="project-assets/ai-v2-web.webp">
         <h3><img src="project-assets/card-flame-v2.svg" width="14" height="14" alt="">AI助理体验设计</h3>
-        <div class="project-cover"><img src="project-assets/ai-v2.png" alt="亲橙 AI agent 体验设计" loading="lazy" decoding="async"></div>
+        <div class="project-cover"><img src="project-assets/ai-v2-web.webp" alt="亲橙 AI agent 体验设计" loading="lazy" decoding="async"></div>
         <div class="project-card-effect"></div>
         <div class="project-tag"><img src="project-assets/tag-orange-v2.svg" width="130" height="54" alt=""><span>UI设计</span></div>
       </figure>
-      <figure class="project-card" data-cover="project-assets/horse-v2.png" style="--cover-offset-y:.15">
+      <figure class="project-card" data-cover="project-assets/horse-v2-web.webp" style="--cover-offset-y:.15">
         <h3><img src="project-assets/card-flame-v2.svg" width="14" height="14" alt="">亲橙马年红包封面设计</h3>
-        <div class="project-cover"><img src="project-assets/horse-v2.png" alt="好事马上橙红包封面" loading="lazy" decoding="async"></div>
+        <div class="project-cover"><img src="project-assets/horse-v2-web.webp" alt="好事马上橙红包封面" loading="lazy" decoding="async"></div>
         <div class="project-card-effect"></div>
         <div class="project-tag project-tag--dark"><img src="project-assets/tag-white-v2.svg" width="130" height="54" alt=""><span>AI视觉</span></div>
       </figure>
-      <figure class="project-card" data-cover="project-assets/research-v2.png">
+      <figure class="project-card" data-cover="project-assets/research-v2-web.webp">
         <h3><img src="project-assets/card-flame-v2.svg" width="14" height="14" alt="">PC-C端设计调研</h3>
-        <div class="project-cover"><img src="project-assets/research-v2.png" alt="PC-C端体验分析" loading="lazy" decoding="async"></div>
+        <div class="project-cover"><img src="project-assets/research-v2-web.webp" alt="PC-C端体验分析" loading="lazy" decoding="async"></div>
         <div class="project-card-effect"></div>
         <div class="project-tag project-tag--wide"><img src="project-assets/tag-orange-v2.svg" width="130" height="54" alt=""><span>设计沉淀</span></div>
       </figure>
@@ -168,7 +168,7 @@ article[id]{scroll-margin-top:56px}
   </div>
 </article>
 <article class="contact" id="contact" aria-labelledby="contact-title">
-  <img class="contact-background" src="contact-assets/background.png" width="2560" height="1440" alt="怀炽坐在工作台前递出作品，微笑致意" loading="lazy" decoding="async">
+  <img class="contact-background" src="contact-assets/background-web.webp" width="2560" height="1440" alt="怀炽坐在工作台前递出作品，微笑致意" loading="lazy" decoding="async">
   <div class="contact-shade" aria-hidden="true">
     <span class="contact-blur" style="--blur-radius:1.875px;--blur-start:0%;--blur-peak:12.5%;--blur-end:25%"></span>
     <span class="contact-blur" style="--blur-radius:3.75px;--blur-start:12.5%;--blur-peak:25%;--blur-end:37.5%"></span>
@@ -185,11 +185,12 @@ article[id]{scroll-margin-top:56px}
     <p class="contact-subtitle">感谢观看</p>
     <div class="contact-wechat" aria-label="微信联系二维码">
       <div class="contact-ring-mount" aria-label="Contact us on WeChat">
-        <img class="contact-circle" src="contact-assets/circle.svg" width="166" height="166" alt="">
-        <img class="contact-qr" src="contact-assets/wechat.png" width="142" height="142" alt="扫码添加怀炽的微信">
+        <img class="contact-circle" src="contact-assets/wechat-circle-final.svg" width="154" height="154" alt="">
+        <div class="contact-qr-avatar"><img src="contact-assets/wechat-avatar-figma.png" width="1024" height="1024" alt=""></div>
+        <div class="contact-qr-frame"><img class="contact-qr" src="contact-assets/wechat-sunflower-final.png" width="600" height="600" alt="扫码添加怀炽的微信"></div>
         <img class="contact-ring-lettering" src="contact-assets/ring-text.png" width="775" height="775" alt="Contact us on WeChat">
-        <img class="contact-ring-flame contact-ring-flame--top" src="contact-assets/flame.svg" width="12.8133" height="12.8133" alt="">
-        <img class="contact-ring-flame contact-ring-flame--bottom" src="contact-assets/flame.svg" width="12.8133" height="12.8133" alt="">
+        <img class="contact-ring-flame contact-ring-flame--top" src="contact-assets/wechat-flame-final.svg" width="12.8133" height="12.8133" alt="">
+        <img class="contact-ring-flame contact-ring-flame--bottom" src="contact-assets/wechat-flame-final.svg" width="12.8133" height="12.8133" alt="">
       </div>
     </div>
     <p class="contact-signature">HUAICHI<br>DESIGN</p>
@@ -199,4 +200,4 @@ article[id]{scroll-margin-top:56px}
     </div>
   </div>
 </article>
-<script src="motion.js?v=18"></script><script src="specular-bundle.js?v=46" defer></script></html>
+<script src="motion.js?v=51"></script><script src="specular-bundle.js?v=51" defer></script></html>

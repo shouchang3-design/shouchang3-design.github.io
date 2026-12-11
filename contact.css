@@ -81,23 +81,30 @@
   font: 400 12px/1.5 BBHBartle, sans-serif;
 }
 .contact-specialties { margin: 0; font: 400 12px/1.5 "PingFang SC", sans-serif; white-space: nowrap; text-transform: uppercase; }
-.contact-wechat { position: absolute; left: 1166px; top: 472px; width: 193.702362px; height: 193.707108px; }
-.contact-circle { position: absolute; left: 14px; top: 14px; }
-.contact-qr {
+.contact-wechat { position: absolute; left: 1166px; top: 491px; width: 193.70236206054688px; height: 193.7071075439453px; }
+.contact-circle { position: absolute; left: 19.3525390625px; top: 19.35400390625px; }
+.contact-qr-avatar {
   position: absolute;
-  left: 25.352539px;
-  top: 26px;
+  left: 70.4111671447754px;
+  top: 71.4111671447754px;
+  width: 51.17766571044922px;
+  height: 51.17766571044922px;
+  mask: url('contact-assets/wechat-avatar-mask.svg') center / 51.1777px 51.1777px no-repeat;
+}
+.contact-qr-avatar img { position: absolute; left: -61.8609962463379px; top: -61.8609962463379px; width: 174.90016174316406px; height: 174.90016174316406px; object-fit: cover; border: 1px solid #ffffff29; border-radius: 76px; }
+.contact-qr-frame { position: absolute; left: 25px; top: 26px; width: 142px; height: 142px; }
+.contact-qr {
+  display: block;
   width: 142px;
   height: 142px;
-  border-radius: 76px;
-  object-fit: cover;
+  object-fit: contain;
 }
 .contact-ring-mount { position: absolute; inset: 0; }
 .contact-circular-text { font-family: BBHBartle, sans-serif; }
-.contact-ring-lettering { display: block; width: 193.702362px; height: 193.707108px; opacity: .4; pointer-events: none; }
-.contact-ring-flame { position: absolute; opacity: .4; pointer-events: none; }
-.contact-ring-flame--top { left: 41.352295px; top: 14.354004px; }
-.contact-ring-flame--bottom { left: 140.352291px; top: 166.354011px; }
+.contact-ring-lettering { display: block; width: 193.70236206054688px; height: 193.7071075439453px; opacity: .4; pointer-events: none; }
+.contact-ring-flame { position: absolute; pointer-events: none; }
+.contact-ring-flame--top { left: 41.352294921875px; top: 13.35400390625px; }
+.contact-ring-flame--bottom { left: 140.3522911071777px; top: 165.35400390625px; }
 
 @media (max-width: 700px) {
   .contact { min-height: 720px; background: #100e0c; }

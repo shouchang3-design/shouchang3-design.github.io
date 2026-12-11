@@ -23,8 +23,9 @@
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  background: url('about-assets/background-opacity20.png') center / cover no-repeat;
+  background: none center / cover no-repeat;
 }
+.about.is-near .about-grain { background-image: url('about-assets/background-opacity20-web.webp'); }
 
 .about-header {
   position: relative;
@@ -106,7 +107,7 @@
   left: 32.53125%;
   width: 36.875%;
   height: 66.59%;
-  background: url('about-assets/strap.png') calc(-27.1875cqw) calc(-76.5625cqw) / 89.6875cqw 179.0625cqw no-repeat;
+  background: url('about-assets/strap-web.webp') calc(-27.1875cqw) calc(-76.5625cqw) / 89.6875cqw 179.0625cqw no-repeat;
   mask: url('about-assets/strap-mask.svg') center / 100% 100% no-repeat;
 }
 .badge {
