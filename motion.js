@@ -13,7 +13,7 @@ const stage = document.querySelector('main');
 let contentJumpPending = ['#about', '#projects', '#contact'].includes(location.hash);
 const stageVisible = () => {
   const rect = stage.getBoundingClientRect();
-  return !contentJumpPending && rect.bottom > 0 && rect.top < innerHeight;
+  return !contentJumpPending && rect.bottom > 56 && rect.top < innerHeight && !document.hidden;
 };
 const sceneLoading = window.siteLoading.createIndicator('正在载入画面');
 sceneLoading.classList.add('scene-loading');
@@ -43,6 +43,7 @@ document.querySelector('#start-scroll').addEventListener('click', () => window.s
 document.querySelectorAll('[data-scroll]').forEach(button => {
   button.addEventListener('click', () => window.scrollBy({top: innerHeight * .7, behavior: 'smooth'}));
   window.addEventListener('pointermove', event => {
+    if (!button.isConnected || !stageVisible()) return;
     const rect = button.getBoundingClientRect();
     const x = event.clientX - (rect.left + rect.width / 2), y = event.clientY - (rect.top + rect.height / 2);
     const distance = Math.hypot(Math.max(Math.abs(x)-rect.width/2,0), Math.max(Math.abs(y)-rect.height/2,0));
@@ -85,6 +86,7 @@ function prepareFollowingScene() {
   scrub.addEventListener(type, prepareFollowingScene);
 });
 function seekLook() {
+  if (!stageVisible()) return;
   if (look.readyState >= 2 && !look.seeking && Math.abs(look.currentTime - lookTarget) > .025) look.currentTime = lookTarget;
 }
 look.addEventListener('seeked', () => { lookReady = true; seekLook(); schedule(); });
@@ -95,7 +97,9 @@ look.addEventListener('loadeddata', () => {
 });
 look.addEventListener('error', () => { lookFailed = true; schedule(); });
 addEventListener('pointermove', event => {
-  if (event.pointerType === 'touch') return;
+  if (event.pointerType === 'touch' || !lookActive || !stageVisible()) return;
+  const bounds = stage.getBoundingClientRect();
+  if (event.clientY < Math.max(56, bounds.top) || event.clientY >= Math.min(innerHeight, bounds.bottom)) return;
   const x = Math.max(0, Math.min(1, event.clientX / innerWidth));
   lookTarget = x <= 0.5
     ? lookRange.left + (lookRange.center - lookRange.left) * x * 2
@@ -122,6 +126,9 @@ function render() {
   queued = false;
   if (!stageVisible()) {
     idle.pause();
+    lookActive = false;
+    lookUi.classList.remove('visible');
+    document.body.classList.remove('at-look');
     sceneLoading.hidden = true;
     return;
   }
@@ -183,6 +190,7 @@ sheet.src = 'media/transition-graded-preview.jpg?v=3';
 });
 addEventListener('scroll',schedule,{passive:true});
 addEventListener('resize',schedule);
+document.addEventListener('visibilitychange', schedule);
 play.onclick = startIdle;
 render();
 if (target < 0) startIdle();
