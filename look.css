@@ -20,6 +20,25 @@
 .look-contact-peel .sticker-peel { visibility: hidden; }
 .look-contact-peel.is-ready .sticker-peel { visibility: visible; }
 .look-contact-peel.is-ready .look-contact-fallback { visibility: hidden; }
+.look-contact-fallback { transition: clip-path .25s ease; }
+.look-contact-peel:not(.is-ready)[data-peeling] .look-contact-fallback {
+  clip-path: inset(0 0 var(--paper-peel, 25%) 0);
+}
+.look-contact-fold {
+  position: absolute;
+  left: 8%;
+  right: 4%;
+  top: calc(100% - var(--paper-peel, 25%));
+  height: var(--paper-peel, 25%);
+  transform-origin: 50% 0;
+  transform: perspective(300px) rotateX(155deg);
+  background: linear-gradient(to bottom, #aaa 0%, #e7e7e7 30%, #fafafa 80%, #ddd);
+  border-radius: 0 0 2px 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s ease, top .25s ease, height .25s ease;
+}
+.look-contact-peel:not(.is-ready)[data-peeling] .look-contact-fold { opacity: 1; }
 .look-contact .sticker-peel-hit { cursor: pointer; touch-action: pan-y; }
 .look-contact:focus-visible { outline: 2px solid #ff4800; outline-offset: 4px; }
 .look-ui .look-name { translate: calc(var(--look-pointer-x, 0) * 12px) 0; }
