@@ -89,9 +89,8 @@
   top: 71.4111671447754px;
   width: 51.17766571044922px;
   height: 51.17766571044922px;
-  mask: url('contact-assets/wechat-avatar-mask.svg') center / 51.1777px 51.1777px no-repeat;
 }
-.contact-qr-avatar img { position: absolute; left: -61.8609962463379px; top: -61.8609962463379px; width: 174.90016174316406px; height: 174.90016174316406px; object-fit: cover; border: 1px solid #ffffff29; border-radius: 76px; }
+.contact-qr-avatar img { display: block; width: 100%; height: 100%; }
 .contact-qr-frame { position: absolute; left: 25px; top: 26px; width: 142px; height: 142px; }
 .contact-qr {
   display: block;

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/svg+xml" href="media/loading-flame.svg">
-<link rel="preload" as="image" href="media/transition-graded-preview.jpg?v=3"><link rel="stylesheet" href="specular-bundle.css?v=51"><link rel="stylesheet" href="about.css?v=51"><link rel="stylesheet" href="look.css?v=5"><link rel="stylesheet" href="contact.css?v=51"><link rel="stylesheet" href="projects.css?v=51"><link rel="stylesheet" href="header.css?v=1"><title>怀炽 · 个人网站</title>
+<link rel="preload" as="image" href="media/transition-graded-preview.jpg?v=3"><link rel="stylesheet" href="specular-bundle.css?v=52"><link rel="stylesheet" href="about.css?v=52"><link rel="stylesheet" href="look.css?v=5"><link rel="stylesheet" href="contact.css?v=52"><link rel="stylesheet" href="projects.css?v=52"><link rel="stylesheet" href="header.css?v=1"><title>怀炽 · 个人网站</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#100e0c;color:#fff7ea;font-family:system-ui,"PingFang SC",sans-serif}
 main{--look-hold-viewports:1.6;height:calc(430vh + var(--look-hold-viewports)*100vh)}section{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:#100e0c}
@@ -42,13 +42,13 @@ article[id]{scroll-margin-top:56px}
   </div>
   <button class="loader-skip" type="button" hidden>进入网站</button>
 </div>
-<script src="loading.js?v=51"></script>
+<script src="loading.js?v=52"></script>
 <header class="brandbar"><div class="brand">HUAI<br>CHI</div><nav class="site-nav" aria-label="主导航"><a href="#about">个人简介</a><a href="#projects">项目案例</a><a href="#contact">联系我</a></nav><div class="years">2022 ~ 2026</div></header>
-<main><section aria-label="怀炽个人网站开场"><video muted autoplay loop playsinline preload="none" poster="media/opening-poster.jpg" data-src="media/opening-web.mp4?v=51" aria-label="人物以双手取景的暖光特写"></video>
+<main><section aria-label="怀炽个人网站开场"><video muted autoplay loop playsinline preload="none" poster="media/opening-poster.jpg" data-src="media/opening-web.mp4?v=52" aria-label="人物以双手取景的暖光特写"></video>
 <video id="scrub" muted playsinline preload="none" aria-hidden="true"></video>
 <canvas id="timeline" width="256" height="144" role="img" aria-label="随滚动取景，镜头拉远至工作台"></canvas>
 <video id="look" muted playsinline preload="none" aria-label="人物随鼠标左右转头"></video>
-<div class="intro"><h1>你好<br>很高兴遇到你</h1><p>你可以通过这个网站简单认识我</p><button id="start-scroll" type="button"><img src="media/scroll-icon.svg" alt="">向下滚动</button></div>
+<div class="intro"><h1>你好<br>很高兴遇到你</h1><p>关于设计、灵感和一些正在发生的故事，<br>在这里与你分享：</p><button id="start-scroll" type="button"><img src="media/scroll-icon.svg" alt="">向下滚动</button></div>
 <div class="look-ui"><a class="look-contact" href="#contact" aria-label="联系我"><div class="look-reveal look-contact-mount"><div class="look-contact-peel"><img class="look-contact-shadow" src="media/look-contact-shadow.png?v=1" width="96" height="98" alt=""><div class="look-contact-paper"><img class="look-contact-fallback" src="media/look-contact-paper.png?v=1" width="96" height="98" alt=""></div><img class="look-contact-tape" src="media/look-contact-tape.png?v=1" width="96" height="98" alt=""></div></div></a><div class="look-name"><span class="look-reveal">HUAI CHI</span></div><div class="look-title"><span class="look-reveal">PORT<br>FOLIO</span></div><div class="look-script"><span class="look-reveal">Portfolio</span></div><div class="look-prompt"><button class="scroll-control" type="button" data-scroll><img class="look-continue-icon" src="media/look-continue.svg" width="16" height="16" alt="">继续浏览</button></div></div>
 <div class="frame-prompt"><button class="scroll-control" type="button" data-scroll><svg class="mouse-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M23.625 9.625H21.875C21.875 5.275 18.35 1.75 14 1.75S6.125 5.275 6.125 9.625H4.375C4.375 4.309 8.684 0 14 0s9.625 4.309 9.625 9.625ZM14 28c-5.316 0-9.625-4.309-9.625-9.625v-7H6.125v7a7.875 7.875 0 0 0 15.75 0v-7h1.75v7C23.625 23.691 19.316 28 14 28Z" fill="white"/><path class="mouse-wheel" d="M13.125 5.25h1.75v7h-1.75z" fill="white"/></svg>向下滚动</button></div>
 <button id="play" hidden style="position:absolute;z-index:4;bottom:24px;left:24px">播放开篇</button><footer><span id="hint">向下滚动</span><div id="track" aria-hidden="true"><div id="fill"></div></div></footer></section></main>
@@ -62,13 +62,13 @@ article[id]{scroll-margin-top:56px}
         <div class="badge-static">
           <div class="badge-back"></div>
           <div class="badge">
-            <div class="badge-photo"><img src="about-assets/portrait-web.webp" alt="怀炽的角色肖像" loading="lazy" decoding="async"></div>
+            <div class="badge-photo"><img src="about-assets/badge-portrait.webp" alt="怀炽的角色肖像" loading="lazy" decoding="async"></div>
             <div class="badge-slot"></div>
             <div class="badge-name">怀炽</div>
             <div class="badge-english">HUAICHI</div>
             <div class="badge-bottom"><span>1999</span><span>INFJ</span></div>
           </div>
-          <div class="badge-strap"></div>
+          <div class="badge-strap"><img src="about-assets/badge-strap.webp" alt="工牌挂绳" loading="lazy" decoding="async"></div>
         </div>
         <div id="holo-badge"></div>
       </div>
@@ -187,7 +187,7 @@ article[id]{scroll-margin-top:56px}
     <div class="contact-wechat" aria-label="微信联系二维码">
       <div class="contact-ring-mount" aria-label="Contact us on WeChat">
         <img class="contact-circle" src="contact-assets/wechat-circle-final.svg" width="154" height="154" alt="">
-        <div class="contact-qr-avatar"><img src="contact-assets/wechat-avatar-figma.png" width="1024" height="1024" alt=""></div>
+        <div class="contact-qr-avatar"><img src="contact-assets/wechat-avatar-cropped.webp" width="205" height="205" alt="微信头像"></div>
         <div class="contact-qr-frame"><img class="contact-qr" src="contact-assets/wechat-sunflower-final.png" width="600" height="600" alt="扫码添加怀炽的微信"></div>
         <img class="contact-ring-lettering" src="contact-assets/ring-text.png" width="775" height="775" alt="Contact us on WeChat">
         <img class="contact-ring-flame contact-ring-flame--top" src="contact-assets/wechat-flame-final.svg" width="12.8133" height="12.8133" alt="">
@@ -201,4 +201,4 @@ article[id]{scroll-margin-top:56px}
     </div>
   </div>
 </article>
-<script src="motion.js?v=51"></script><script src="specular-bundle.js?v=51" defer></script></html>
+<script src="motion.js?v=52"></script><script src="specular-bundle.js?v=52" defer></script></html>

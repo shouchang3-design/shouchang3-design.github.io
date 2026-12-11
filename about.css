@@ -107,9 +107,8 @@
   left: 32.53125%;
   width: 36.875%;
   height: 66.59%;
-  background: url('about-assets/strap-web.webp') calc(-27.1875cqw) calc(-76.5625cqw) / 89.6875cqw 179.0625cqw no-repeat;
-  mask: url('about-assets/strap-mask.svg') center / 100% 100% no-repeat;
 }
+.badge-strap img { display: block; width: 100%; height: 100%; }
 .badge {
   position: absolute;
   inset: 0;
@@ -125,9 +124,8 @@
   inset: 1.25cqw auto auto 1.25cqw;
   width: 97.5cqw;
   height: 88.125cqw;
-  mask: url('about-assets/portrait-mask.svg') center / 100% 100% no-repeat;
 }
-.badge-photo img { position: absolute; width: 502.5cqw; height: 283.4375cqw; left: -226.25cqw; top: -84.0625cqw; }
+.badge-photo img { display: block; width: 100%; height: 100%; }
 .badge-slot { position: absolute; top: 4.375cqw; left: 40.625cqw; width: 18.75cqw; height: 3.75cqw; background: #000; border-radius: 2.5cqw; }
 .badge-name { position: absolute; left: 6.25cqw; top: 93.125cqw; font: 700 12.5cqw/1 AlimamaShuHei, "PingFang SC", sans-serif; }
 .badge-english { position: absolute; left: 6.25cqw; top: 108.75cqw; font: 5cqw/1 BBHBartle, sans-serif; color: #111f2c29; }

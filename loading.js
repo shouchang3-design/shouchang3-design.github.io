@@ -20,8 +20,13 @@
     indicator.removeAttribute('aria-label');
     indicator.textContent = message;
   };
+  const trackedImages = new WeakSet();
   const trackImage = (image, host, label) => {
     if (image.complete && image.naturalWidth) return;
+    if (trackedImages.has(image)) return;
+    trackedImages.add(image);
+    const original = image.src;
+    let retried = false;
     const indicator = createIndicator(label);
     host.append(indicator);
     host.setAttribute('aria-busy', 'true');
@@ -29,9 +34,21 @@
       image.removeEventListener('load', loaded);
       image.removeEventListener('error', failed);
       host.removeAttribute('aria-busy');
+      trackedImages.delete(image);
     };
     const loaded = () => { settle(); indicator.remove(); };
-    const failed = () => { settle(); failIndicator(indicator, '图片加载失败，请刷新重试'); };
+    const failed = () => {
+      if (!retried) {
+        retried = true;
+        const retry = new URL(original, document.baseURI);
+        retry.searchParams.set('asset-retry', Date.now());
+        image.addEventListener('error', failed, { once: true });
+        image.src = retry.href;
+        return;
+      }
+      settle();
+      failIndicator(indicator, '图片加载失败，请刷新重试');
+    };
     image.addEventListener('load', loaded, { once: true });
     image.addEventListener('error', failed, { once: true });
     if (image.complete) image.naturalWidth ? loaded() : failed();
@@ -81,7 +98,7 @@
     if (image.complete) done();
   });
   const onDomReady = () => {
-    document.querySelectorAll('.project-cover > img, .badge-photo > img, .contact-background, .contact-qr').forEach(image => {
+    document.querySelectorAll('.project-cover > img, .badge-photo > img, .badge-strap > img, .contact-background, .contact-qr, .contact-qr-avatar > img').forEach(image => {
       trackImage(image, image.closest('.contact-qr-frame') || image.parentElement, image.alt ? `正在载入${image.alt}` : '图片加载中');
     });
     if (finished) return;
