@@ -1,0 +1,16 @@
+.project-video { position: relative; }
+.project-video-play {
+  position: absolute;
+  right: 24px;
+  top: 24px;
+  z-index: 1;
+  padding: 10px 20px;
+  border: 1px solid #ffffff80;
+  border-radius: 40px;
+  background: #111f2ce6;
+  color: #fff;
+  font: 400 16px/24px "PingFang SC", sans-serif;
+  cursor: pointer;
+}
+.project-video-play[hidden] { display: none; }
+.project-video-play:focus-visible { outline: 2px solid #ff4800; outline-offset: 3px; }

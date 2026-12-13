@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>网站动效检查（仅本地）</title>
+<style>body{margin:0;background:#171717;color:white;font:14px system-ui}header{height:82px;display:flex;gap:12px;align-items:center;padding:0 16px}button,select{font:inherit;padding:8px;color:white;background:#333;border:1px solid #666;border-radius:6px}pre{margin:0;white-space:pre-wrap;font:12px monospace;max-width:950px}iframe{display:block;border:0;width:100%;height:calc(100vh - 82px)}</style>
+<header><select id="build"><option value="baseline">发布前基线</option><option value="optimized">本地优化版</option></select><select id="scene"><option value="about">工牌</option><option value="projects">九宫格</option><option value="look">转头与便利贴</option></select><button id="load">载入场景</button><button id="sample">记录6秒</button><pre id="stats">载入中</pre></header><iframe id="app"></iframe>
+<script>
+const frame=document.querySelector('#app'),stats=document.querySelector('#stats');let stopSample=()=>{};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function load(){stopSample();const base=document.querySelector('#build').value==='baseline'?'/github-pages-upload/':'/';const scene=document.querySelector('#scene').value;frame.src=base+'?perf-local='+Date.now()+(scene==='look'?'#about':'#'+scene);stats.textContent='载入中';}
+frame.addEventListener('load',async()=>{const w=frame.contentWindow;for(let n=0;n<300;n++){if(w.siteUiReady&&!w.document.querySelector('#site-loader'))break;await sleep(100)}if(document.querySelector('#scene').value==='look')w.scrollTo(0,w.document.querySelector('main').offsetHeight-w.innerHeight*2);stats.textContent='场景已就绪，可悬停测试或记录6秒';});
+document.querySelector('#load').onclick=load;
+document.querySelector('#sample').onclick=()=>{
+ stopSample();const w=frame.contentWindow;let running=true,raf,last=0,lastReport=0,dt=[],longTasks=0,longMs=0,draws={},hiddenDraws=0,lookSeeks=0;const restore=[];const types=new WeakMap();
+ for(const name of ['drawArrays','drawElements']){const proto=w.WebGL2RenderingContext.prototype,original=proto[name];proto[name]=function(...args){if(running){let type=types.get(this);if(!type){type=this.canvas.closest('.project-card')?'project':this.canvas.closest('#holo-badge')?'badge':this.canvas.classList.contains('sticker-peel-canvas')?'sticker':this.canvas.closest('.specular-button')?'button':'other';types.set(this,type)}draws[type]=(draws[type]||0)+1;if(type==='button'&&this.canvas.closest('.look-ui:not(.visible), .intro.is-hidden'))hiddenDraws++;}return original.apply(this,args)};restore.push(()=>proto[name]=original)}
+ const seeking=event=>{if(event.target.id==='look')lookSeeks++};w.document.addEventListener('seeking',seeking,true);
+ let observer;try{observer=new w.PerformanceObserver(list=>{for(const e of list.getEntries()){longTasks++;longMs+=e.duration}});observer.observe({type:'longtask'})}catch{}
+ const started=w.performance.now();const report=done=>{const a=[...dt].sort((a,b)=>a-b);stats.textContent=JSON.stringify({done,frames:dt.length,p95ms:Number((a[Math.floor(a.length*.95)]||0).toFixed(1)),over33ms:dt.filter(x=>x>33.5).length,longTasks,longMs:Math.round(longMs),draws,hiddenDraws,lookSeeks,projectSurfaces:w.document.querySelectorAll('.project-card-effect canvas').length});};
+ const finish=()=>{if(!running)return;running=false;w.cancelAnimationFrame(raf);restore.forEach(fn=>fn());observer?.disconnect();w.document.removeEventListener('seeking',seeking,true);report(true)};stopSample=finish;
+ const tick=now=>{if(!running)return;if(last)dt.push(now-last);last=now;if(now-lastReport>250){report(false);lastReport=now}if(now-started>6000)finish();else raf=w.requestAnimationFrame(tick)};raf=w.requestAnimationFrame(tick);
+};load();
+</script>

@@ -1,0 +1,90 @@
+[
+  {
+    "build": "baseline",
+    "look": {
+      "done": true,
+      "frames": 360,
+      "p95ms": 16.8,
+      "over33ms": 0,
+      "longTasks": 0,
+      "longMs": 0,
+      "draws": {
+        "sticker": 2485,
+        "button": 118
+      },
+      "hiddenDraws": 59,
+      "lookSeeks": 0,
+      "projectSurfaces": 0
+    },
+    "badgeAfterLook": {
+      "done": true,
+      "frames": 360,
+      "p95ms": 16.8,
+      "over33ms": 0,
+      "longTasks": 0,
+      "longMs": 0,
+      "draws": {
+        "badge": 361
+      },
+      "hiddenDraws": 0,
+      "lookSeeks": 33,
+      "projectSurfaces": 0
+    },
+    "counts": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      6,
+      8,
+      9,
+      9
+    ],
+    "after": 9
+  },
+  {
+    "build": "optimized",
+    "look": {
+      "done": true,
+      "frames": 360,
+      "p95ms": 16.7,
+      "over33ms": 0,
+      "longTasks": 0,
+      "longMs": 0,
+      "draws": {
+        "sticker": 716,
+        "button": 60
+      },
+      "hiddenDraws": 0,
+      "lookSeeks": 0,
+      "projectSurfaces": 0
+    },
+    "badgeAfterLook": {
+      "done": true,
+      "frames": 360,
+      "p95ms": 16.8,
+      "over33ms": 0,
+      "longTasks": 0,
+      "longMs": 0,
+      "draws": {
+        "badge": 361
+      },
+      "hiddenDraws": 0,
+      "lookSeeks": 0,
+      "projectSurfaces": 0
+    },
+    "counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "after": 0
+  }
+]

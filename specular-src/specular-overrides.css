@@ -1,0 +1,4 @@
+.specular-button .specular-button__light{opacity:1;transition:none;object-fit:fill}
+.look-prompt .specular-button{pointer-events:auto}
+.intro .specular-button{border:0;border-radius:var(--sb-radius);background:color-mix(in srgb,var(--sb-tint) calc(var(--sb-tint-opacity) * 100%),transparent);padding:14px 28px;font-size:1rem;line-height:1;gap:.5em}
+.intro .specular-button .mouse-icon{width:20px;height:20px}

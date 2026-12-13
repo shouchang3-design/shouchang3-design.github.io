@@ -1,0 +1,25 @@
+.ys-motion-cover { position: relative; width: 100%; aspect-ratio: 1440 / 852; overflow: hidden; background: #d9d9d9; }
+.ys-cover-stage { position: absolute; inset: 0 auto auto 0; width: 1440px; height: 852px; overflow: hidden; transform-origin: 0 0; }
+.ys-cover-stage img { display: block; user-select: none; pointer-events: none; }
+.ys-burn-base { position: absolute; inset: 0; }
+.ys-cover-background { position: absolute; left: 0; top: -559px; width: 1440px; height: 1928px; object-fit: cover; }
+.ys-person-mirror { width: 472px; height: 795px; transform: matrix(-1, 0, 0, 1, 0, 0); }
+.ys-person-mirror img { filter: brightness(0); }
+.ys-emoji-frame { position: absolute; left: 8px; top: 8px; width: 76px; height: 76px; padding: 4px; border: 2px solid white; background: white; }
+.ys-empty-frame, .ys-photo { border: 2px solid white; }
+.ys-photo { position: relative; }
+.ys-photo > img { width: 100%; height: 100%; object-fit: cover; }
+.ys-photo-crop { position: absolute; inset: 0; overflow: hidden; }
+.ys-photo-crop > img { position: absolute; height: 100%; left: -49.47%; top: .03%; width: 149.23%; }
+.ys-curtain-position { position: absolute; left: -107px; top: 0; width: 1650px; height: 958px; display: flex; align-items: center; justify-content: center; mix-blend-mode: multiply; }
+.ys-curtain-turn { flex: none; width: 958px; height: 1650px; transform: rotate(90deg) scaleY(-1); }
+.ys-curtain-turn img { width: 958px; height: 1650px; opacity: .8; object-fit: cover; }
+.ys-glow-position { position: absolute; left: 954.578827px; top: 540.677368px; width: 764.296787px; height: 566.386929px; display: flex; align-items: center; justify-content: center; }
+.ys-glow-turn { flex: none; width: 692.191px; height: 326.061px; transform: rotate(22.53deg); }
+.ys-glass-strip { position: absolute; left: -128px; top: 579px; width: 1696px; height: 273px; display: flex; pointer-events: none; }
+.ys-glass-pane { position: relative; flex: 1; min-width: 0; height: 100%; }
+.ys-glass-pane::before { content: ''; position: absolute; inset: 0; backdrop-filter: blur(90px); }
+.ys-glass-pane::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to left, #ffffff03 0%, #0003 23.558%, #ffffff03 100%); mix-blend-mode: overlay; }
+.ys-glass-pane:nth-child(10)::after { background: linear-gradient(to left, #ffffff03 0%, #0003 29.327%, #ffffff03 100%); }
+.ys-glass-strip::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 1px 4px #ffffffa3; mask-image: linear-gradient(#000 0 2px, transparent 4px); }
+.ys-cover-heading { margin: 0; padding-top: 6px; color: white; font: 700 68px/82px AlimamaShuHei, sans-serif; white-space: nowrap; }

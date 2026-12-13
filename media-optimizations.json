@@ -1,0 +1,443 @@
+[
+  {
+    "source": "about-assets/background-opacity20.png",
+    "output": "about-assets/background-opacity20-web.webp",
+    "before": 1622179,
+    "after": 1094670,
+    "lossless": true,
+    "width": 1440,
+    "height": 959
+  },
+  {
+    "source": "about-assets/portrait.png",
+    "output": "about-assets/portrait-web.webp",
+    "before": 2244757,
+    "after": 1481332,
+    "lossless": true,
+    "width": 1670,
+    "height": 941
+  },
+  {
+    "source": "about-assets/strap.png",
+    "output": "about-assets/strap-web.webp",
+    "before": 697314,
+    "after": 404892,
+    "lossless": true,
+    "width": 887,
+    "height": 1774
+  },
+  {
+    "source": "contact-assets/background.png",
+    "output": "contact-assets/background-web.webp",
+    "before": 4460055,
+    "after": 2722946,
+    "lossless": true,
+    "width": 2560,
+    "height": 1440
+  },
+  {
+    "source": "project-assets/ai-v2.png",
+    "output": "project-assets/ai-v2-web.webp",
+    "before": 526946,
+    "after": 333540,
+    "lossless": true,
+    "width": 1200,
+    "height": 622
+  },
+  {
+    "source": "project-assets/background.png",
+    "output": "project-assets/background-web.webp",
+    "before": 1812214,
+    "after": 1159930,
+    "lossless": true,
+    "width": 1440,
+    "height": 1663
+  },
+  {
+    "source": "project-assets/business-v2.png",
+    "output": "project-assets/business-v2-web.webp",
+    "before": 490427,
+    "after": 311466,
+    "lossless": true,
+    "width": 1200,
+    "height": 622
+  },
+  {
+    "source": "project-assets/data-v2.png",
+    "output": "project-assets/data-v2-web.webp",
+    "before": 722180,
+    "after": 474176,
+    "lossless": true,
+    "width": 1200,
+    "height": 622
+  },
+  {
+    "source": "project-assets/horse-v2.png",
+    "output": "project-assets/horse-v2-web.webp",
+    "before": 747289,
+    "after": 514172,
+    "lossless": true,
+    "width": 1200,
+    "height": 622
+  },
+  {
+    "source": "project-assets/marketing-v2.png",
+    "output": "project-assets/marketing-v2-web.webp",
+    "before": 715200,
+    "after": 496166,
+    "lossless": true,
+    "width": 1200,
+    "height": 622
+  },
+  {
+    "source": "project-assets/parking.png",
+    "output": "project-assets/parking-web.webp",
+    "before": 565823,
+    "after": 344552,
+    "lossless": true,
+    "width": 1200,
+    "height": 622
+  },
+  {
+    "source": "project-assets/research-v2.png",
+    "output": "project-assets/research-v2-web.webp",
+    "before": 487084,
+    "after": 303536,
+    "lossless": true,
+    "width": 1200,
+    "height": 622
+  },
+  {
+    "source": "project-assets/web-v2.png",
+    "output": "project-assets/web-v2-web.webp",
+    "before": 360827,
+    "after": 217410,
+    "lossless": true,
+    "width": 1200,
+    "height": 622
+  },
+  {
+    "source": "project-assets/ys-v2.png",
+    "output": "project-assets/ys-v2-web.webp",
+    "before": 492122,
+    "after": 304496,
+    "lossless": true,
+    "width": 1200,
+    "height": 622
+  },
+  {
+    "source": "project-documents/data-dashboard.jpg",
+    "output": "project-documents/data-dashboard-web.jpg",
+    "before": 5239805,
+    "after": 4276079,
+    "lossless": false,
+    "width": 2880,
+    "height": 16732
+  },
+  {
+    "source": "project-documents/marketing.jpg",
+    "output": "project-documents/marketing-web.jpg",
+    "before": 9035269,
+    "after": 7802279,
+    "lossless": false,
+    "width": 2880,
+    "height": 22508
+  },
+  {
+    "source": "project-documents/parking/02.jpg",
+    "output": "project-documents/parking/02-web.webp",
+    "before": 2134410,
+    "after": 1143322,
+    "lossless": true,
+    "width": 2886,
+    "height": 3064
+  },
+  {
+    "source": "project-documents/parking/03.jpg",
+    "output": "project-documents/parking/03-web.webp",
+    "before": 3002654,
+    "after": 1816026,
+    "lossless": true,
+    "width": 2886,
+    "height": 4136
+  },
+  {
+    "source": "project-documents/parking/04.png",
+    "output": "project-documents/parking/04-web.webp",
+    "before": 1435492,
+    "after": 912918,
+    "lossless": true,
+    "width": 2880,
+    "height": 1480
+  },
+  {
+    "source": "project-documents/parking/05.png",
+    "output": "project-documents/parking/05-web.webp",
+    "before": 709049,
+    "after": 402236,
+    "lossless": true,
+    "width": 2880,
+    "height": 1480
+  },
+  {
+    "source": "project-documents/parking/06.png",
+    "output": "project-documents/parking/06-web.webp",
+    "before": 610505,
+    "after": 319746,
+    "lossless": true,
+    "width": 2880,
+    "height": 1480
+  },
+  {
+    "source": "project-documents/parking/07.png",
+    "output": "project-documents/parking/07-web.webp",
+    "before": 1003848,
+    "after": 557190,
+    "lossless": true,
+    "width": 2880,
+    "height": 1480
+  },
+  {
+    "source": "project-documents/qincheng-web.jpg",
+    "output": "project-documents/qincheng-web-web.jpg",
+    "before": 7226136,
+    "after": 5903083,
+    "lossless": false,
+    "width": 2880,
+    "height": 25600
+  },
+  {
+    "source": "project-documents/ys/02.jpg",
+    "output": "project-documents/ys/02-web.webp",
+    "before": 748847,
+    "after": 328368,
+    "lossless": true,
+    "width": 2880,
+    "height": 1620
+  },
+  {
+    "source": "project-documents/ys/03.jpg",
+    "output": "project-documents/ys/03-web.webp",
+    "before": 1368342,
+    "after": 980724,
+    "lossless": true,
+    "width": 2880,
+    "height": 1620
+  },
+  {
+    "source": "project-documents/ys/04.jpg",
+    "output": "project-documents/ys/04-web.webp",
+    "before": 1447046,
+    "after": 1124996,
+    "lossless": true,
+    "width": 2880,
+    "height": 1620
+  },
+  {
+    "source": "project-documents/ys/05.jpg",
+    "output": "project-documents/ys/05-web.webp",
+    "before": 2206310,
+    "after": 1839952,
+    "lossless": true,
+    "width": 2880,
+    "height": 1620
+  },
+  {
+    "source": "project-documents/ys/08.jpg",
+    "output": "project-documents/ys/08-web.webp",
+    "before": 487271,
+    "after": 144562,
+    "lossless": true,
+    "width": 2880,
+    "height": 1620
+  },
+  {
+    "source": "project-documents/ys/09.jpg",
+    "output": "project-documents/ys/09-web.webp",
+    "before": 1520944,
+    "after": 1147746,
+    "lossless": true,
+    "width": 2880,
+    "height": 1620
+  },
+  {
+    "source": "project-documents/ys/11.jpg",
+    "output": "project-documents/ys/11-web.webp",
+    "before": 2145477,
+    "after": 1874816,
+    "lossless": true,
+    "width": 2880,
+    "height": 1620
+  },
+  {
+    "source": "project-documents/ys/12.jpg",
+    "output": "project-documents/ys/12-web.webp",
+    "before": 1814200,
+    "after": 1467826,
+    "lossless": true,
+    "width": 2880,
+    "height": 1620
+  },
+  {
+    "source": "project-documents/ys/13.jpg",
+    "output": "project-documents/ys/13-web.webp",
+    "before": 2254343,
+    "after": 1852510,
+    "lossless": true,
+    "width": 2880,
+    "height": 1620
+  },
+  {
+    "source": "project-documents/ys/14.jpg",
+    "output": "project-documents/ys/14-web.webp",
+    "before": 2000430,
+    "after": 1542204,
+    "lossless": true,
+    "width": 2880,
+    "height": 1620
+  },
+  {
+    "source": "project-documents/ys/15-v2.jpg",
+    "output": "project-documents/ys/15-v2-web.webp",
+    "before": 737842,
+    "after": 621162,
+    "lossless": true,
+    "width": 1440,
+    "height": 810
+  },
+  {
+    "source": "project-documents/ys/16-v2.jpg",
+    "output": "project-documents/ys/16-v2-web.webp",
+    "before": 672657,
+    "after": 448232,
+    "lossless": true,
+    "width": 1440,
+    "height": 810
+  },
+  {
+    "source": "project-documents/ys/17-v2.jpg",
+    "output": "project-documents/ys/17-v2-web.webp",
+    "before": 884789,
+    "after": 801528,
+    "lossless": true,
+    "width": 1440,
+    "height": 796
+  },
+  {
+    "source": "project-documents/ys/cover-assets/background.png",
+    "output": "project-documents/ys/cover-assets/background-web.webp",
+    "before": 708684,
+    "after": 421670,
+    "lossless": true,
+    "width": 896,
+    "height": 1200
+  },
+  {
+    "source": "project-documents/ys/cover-assets/curtain.png",
+    "output": "project-documents/ys/cover-assets/curtain-web.webp",
+    "before": 585094,
+    "after": 233468,
+    "lossless": true,
+    "width": 790,
+    "height": 1361
+  },
+  {
+    "source": "project-documents/ys/cover-assets/digital-nomad.png",
+    "output": "project-documents/ys/cover-assets/digital-nomad-web.webp",
+    "before": 79412,
+    "after": 40438,
+    "lossless": true,
+    "width": 1305,
+    "height": 402
+  },
+  {
+    "source": "project-documents/ys/cover-assets/diversity.png",
+    "output": "project-documents/ys/cover-assets/diversity-web.webp",
+    "before": 7443,
+    "after": 2628,
+    "lossless": true,
+    "width": 840,
+    "height": 288
+  },
+  {
+    "source": "project-documents/ys/cover-assets/linkage.png",
+    "output": "project-documents/ys/cover-assets/linkage-web.webp",
+    "before": 6425,
+    "after": 2026,
+    "lossless": true,
+    "width": 772,
+    "height": 332
+  },
+  {
+    "source": "project-documents/ys/cover-assets/person.png",
+    "output": "project-documents/ys/cover-assets/person-web.webp",
+    "before": 138362,
+    "after": 71900,
+    "lossless": true,
+    "width": 606,
+    "height": 1024
+  },
+  {
+    "source": "project-documents/ys/cover-assets/slogan.png",
+    "output": "project-documents/ys/cover-assets/slogan-web.webp",
+    "before": 14177,
+    "after": 6504,
+    "lossless": true,
+    "width": 1748,
+    "height": 108
+  },
+  {
+    "source": "project-documents/ys/cover-assets/sticker.png",
+    "output": "project-documents/ys/cover-assets/sticker-web.webp",
+    "before": 545094,
+    "after": 276344,
+    "lossless": true,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "source": "project-documents/ys/cover-assets/woman-left.png",
+    "output": "project-documents/ys/cover-assets/woman-left-web.webp",
+    "before": 942456,
+    "after": 481732,
+    "lossless": true,
+    "width": 1199,
+    "height": 964
+  },
+  {
+    "source": "project-documents/ys/cover-assets/woman-right.png",
+    "output": "project-documents/ys/cover-assets/woman-right-web.webp",
+    "before": 542304,
+    "after": 240836,
+    "lossless": true,
+    "width": 709,
+    "height": 1200
+  },
+  {
+    "source": "project-documents/ys/cover-assets/woman-top.png",
+    "output": "project-documents/ys/cover-assets/woman-top-web.webp",
+    "before": 233367,
+    "after": 132142,
+    "lossless": true,
+    "width": 620,
+    "height": 349
+  },
+  {
+    "source": "project-documents/ys/cover-assets/year.png",
+    "output": "project-documents/ys/cover-assets/year-web.webp",
+    "before": 5399,
+    "after": 2496,
+    "lossless": true,
+    "width": 588,
+    "height": 118
+  },
+  {
+    "source": "project-documents/ys/cover-assets/youthful.png",
+    "output": "project-documents/ys/cover-assets/youthful-web.webp",
+    "before": 5530,
+    "after": 1756,
+    "lossless": true,
+    "width": 744,
+    "height": 332
+  }
+]

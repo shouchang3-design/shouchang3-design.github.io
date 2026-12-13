@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+__pycache__/
+*.pyc
+.tools/
+.wrangler/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+github-pages-upload/
+cloudflare-upload/
+dev/*.zip
