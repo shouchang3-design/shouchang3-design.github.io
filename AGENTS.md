@@ -9,7 +9,8 @@
 # 默认发布约定
 
 - 用户已于 2026-12-13 指定后续网站更新默认发布到 Cloudflare Pages。
-- 固定项目为 `huaichi-portfolio`，生产分支为 `main`，网址为 https://huaichi-portfolio.pages.dev/ 。
+- 固定项目为 `huaichi`，生产分支为 `main`，网址为 https://huaichi.pages.dev/ 。2026-12-13 按用户要求从 `huaichi-portfolio` 迁移。
+- 旧 Cloudflare 项目 `huaichi-portfolio` 仅保留到新域名的 301 跳转，不再向旧项目发布完整网站；旧项目的历史部署快照保留。
 - 后续网站修改完成并验证后，默认更新此 Cloudflare 站点；用户明确要求仅本地修改、暂不发布时遵从该要求。
 - 默认发布命令为 `zsh publish.sh`：先调用 `publish-cloudflare.sh` 更新现有站点，再调用 `backup-github.sh` 同步代码备份。不重复创建 Cloudflare 项目。
 - 用户已指定 GitHub 仅作代码备份，仓库为 `shouchang3-design/shouchang3-design.github.io`，不再使用旧网站地址。

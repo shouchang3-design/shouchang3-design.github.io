@@ -2,7 +2,7 @@
 
 个人作品集网站的代码备份仓库。
 
-- 网站地址：https://huaichi-portfolio.pages.dev/
+- 网站地址：https://huaichi.pages.dev/
 - GitHub 仅保存代码、运行所需资源和修改历史，GitHub Pages 的分支自动发布已停用。
 - 旧网址不再使用。当前旧部署仍可访问；取消发布需在仓库 Settings → Pages → 站点菜单中点 `Unpublish site`。官方 DELETE 接口对此仓库返回 422，不能将此接口失败误报为已下线。
 - 网站布局与视觉规范见 `AGENTS.md`。
@@ -33,7 +33,7 @@ npm run build --prefix specular-src
 zsh publish.sh
 ```
 
-该命令构建网站并更新既有 Cloudflare Pages 项目 `huaichi-portfolio`，
+该命令构建网站并更新既有 Cloudflare Pages 项目 `huaichi`，
 然后将组件源码、构建脚本、公开资源及文档备份到本 GitHub 仓库。
 不会重新开启 GitHub Pages。
 

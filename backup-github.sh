@@ -16,4 +16,4 @@ if [[ -x .tools/gh ]]; then
 else
   git -C "$backup_repo" push origin main
 fi
-echo '代码已备份到 GitHub；网站地址：https://huaichi-portfolio.pages.dev/'
+echo '代码已备份到 GitHub；网站地址：https://huaichi.pages.dev/'

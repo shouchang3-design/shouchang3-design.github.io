@@ -9,9 +9,14 @@ GitHub Pages 已切换到无部署工作流的 `workflow` 模式，分支自动�
 ## 已上线
 
 - 部署日期：2026-12-13（北京时间）
-- 项目：`huaichi-portfolio`
-- 固定生产地址：https://huaichi-portfolio.pages.dev/
-- 首次部署快照：https://c2cce5f4.huaichi-portfolio.pages.dev/
+- 项目：`huaichi`
+- 固定生产地址：https://huaichi.pages.dev/
+- 旧项目：`huaichi-portfolio`；首次部署快照：https://c2cce5f4.huaichi-portfolio.pages.dev/
+- 2026-12-13 按用户要求迁移免费域名，后续发布固定使用 `huaichi` 项目。
+- 新域名部署快照：https://03a92ea0.huaichi.pages.dev/
+- 新域名首页已验证 HTTP 200，内容哈希与迁移前一致。
+- 新域名已通过浏览器检查：开屏视频、工牌和九宫格偏转及闪卡、YS 动态封面、普通作品详情、二维码与头像；未捕获到脚本异常或资源 HTTP 错误。
+- 旧项目 `huaichi-portfolio` 当前仅提供 301 跳转：`/* https://huaichi.pages.dev/:splat 301`。已验证首页、资源路径和查询参数跳转正确，后续不向旧项目发布完整网站。
 - 对应 GitHub 发布版本：`070d7cdc3bcc15459ff6096093fcac6fd0f86495`（v54）
 - 171 个公开文件；免费 Pages 托管，未购买套餐或绑定自定义域名。
 - 已验证：首页 HTTP 200 且内容哈希与本地一致；首屏文字出场与首页视频；工牌头像与闪卡可加载且随鼠标偏转；作品卡片 hover 闪卡；YS 动态封面弹层；普通作品详情图；联系页二维码与中间头像；左右看场景和便利贴下半部分翻折。
@@ -37,7 +42,7 @@ npm exec --yes --legacy-peer-deps --package wrangler@4.173.1 -- wrangler login
 
 ```sh
 npm exec --yes --legacy-peer-deps --package wrangler@4.173.1 -- \
-  wrangler pages project create huaichi-portfolio --production-branch main --force
+  wrangler pages project create huaichi --production-branch main --force
 ```
 
 后续更新执行：
@@ -47,7 +52,7 @@ zsh publish.sh
 ```
 
 默认入口 `publish.sh` 调用 `publish-cloudflare.sh`，自动构建并打包，
-更新既有项目 `huaichi-portfolio` 的 `main` 生产分支，
+更新既有项目 `huaichi` 的 `main` 生产分支，
 然后调用 `backup-github.sh`，将组件源码、构建脚本及公开运行资源提交到 GitHub。
 `publish-github-pages.sh` 为兼容旧命令保留，现仅执行代码备份。
 
